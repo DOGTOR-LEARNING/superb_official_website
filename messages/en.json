@@ -56,7 +56,7 @@
     },
     "dogtor": {
       "title": "DOGTOR | Product Story",
-      "description": "Why we built DOGTOR: how SuperB combines AI, learning design and software engineering to help secondary school students find the concepts they truly need to work on."
+      "description": "DOGTOR is SuperB's AI learning app for secondary school students. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users."
     },
     "about": {
       "title": "About Us",
@@ -184,9 +184,9 @@
       "body": "Built by NTU students together with Superb Education's teachers, and advised by NTU professors, DOGTOR launched and reached #4 in App Store Education in its first month."
     },
     "explore": {
-      "label": "2026.10",
-      "title": "Over 10,000 users",
-      "body": "DOGTOR passed 10,000 registered users. We keep working with educators to explore how AI can better support learning and understanding."
+      "label": "2026.10.26",
+      "title": "#1 on both Education charts, over 16,000 users",
+      "body": "DOGTOR reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users. We keep working with educators to explore how AI can better support learning and understanding."
     }
   },
   "Work": {

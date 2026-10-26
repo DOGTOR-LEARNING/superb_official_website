@@ -22,8 +22,8 @@ export const faq: { id: string; q: Localized<string>; a: Localized<string> }[] =
     q: { "zh-TW": "DOGTOR 逗課是什麼？", en: "What is DOGTOR?" },
     a: {
       "zh-TW":
-        "DOGTOR 逗課是專為台灣國高中生打造的 AI 學習 App，結合知識點練習、弱點診斷、AI 解題、遊戲化互動與家長學習報告。2026 年 3 月上架，上線首月登上 App Store 教育類第 4 名；截至 2026 年 10 月 12 日累積超過 10,000 位註冊使用者。iOS 與 Android 皆可下載。",
-      en: "DOGTOR is an AI learning app for junior and senior high school students in Taiwan. It combines concept-based practice, weakness diagnosis, AI problem-solving, game-like interaction and learning reports for parents. It launched in March 2026, reached #4 in App Store Education in its first month, and passed 10,000 registered users as of October 12, 2026. It is available on iOS and Android.",
+        "DOGTOR 逗課是專為台灣國高中生打造的 AI 學習 App，結合知識點練習、弱點診斷、AI 解題、遊戲化互動與家長學習報告。2026 年 3 月上架，於 2026 年 10 月 26 日登上 App Store 與 Google Play 教育類雙榜第一名，累積註冊使用者突破 16,000 人。iOS 與 Android 皆可下載。",
+      en: "DOGTOR is an AI learning app for junior and senior high school students in Taiwan. It combines concept-based practice, weakness diagnosis, AI problem-solving, game-like interaction and learning reports for parents. It launched in March 2026. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users. It is available on iOS and Android.",
     },
   },
   {

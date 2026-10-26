@@ -22,7 +22,7 @@ export async function AboutPreview() {
           </SecondaryButton>
         </div>
 
-        {/* 歷程卡：2023 與精湛教育合作 → 2026 DOGTOR 累積超過一萬位使用者 */}
+        {/* 歷程卡：2023 與精湛教育合作 → 2026 DOGTOR 教育類雙榜第一名、16,000+ 註冊使用者 */}
         <Reveal className="edge overflow-hidden rounded-[var(--radius-feature)] bg-page p-8 sm:p-10">
           <BrandPattern className="-right-28 -bottom-28 size-[340px]" />
           <h3 className="text-eyebrow relative text-muted">{t("storyLabel")}</h3>

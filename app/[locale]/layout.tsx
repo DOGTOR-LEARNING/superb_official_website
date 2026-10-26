@@ -39,6 +39,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale, namespace: "Meta" });
   return {
     metadataBase: new URL(siteConfig.siteUrl.value),
+    verification: {
+      google: "I_Hcgwx2ddbvZetJlUgo0sOhZ86r3qc8J4scuXRY-tE",
+    },
     title: { default: t("defaultTitle"), template: t("titleTemplate") },
     description: t("defaultDescription"),
     applicationName: t("siteName"),

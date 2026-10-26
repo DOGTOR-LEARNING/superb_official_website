@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 /**
  * DOGTOR 公司層級資料。
  * 素材與數據來源：DOGTOR 官網（landing_page）、團隊作品集（pierre-portfolio）、App Store 公開資料。
+ * 2026-10-26 雙榜第一名與 16,000+ 註冊使用者由團隊提供並確認。
  */
 export const dogtor = {
   slug: "dogtor",
@@ -93,15 +94,15 @@ export const dogtor = {
   } satisfies ProjectVideo,
   metrics: [
     {
-      value: "10,000+",
+      value: "16,000+",
       label: { "zh-TW": "累積註冊使用者", en: "registered users" },
-      asOf: "2026-10-12",
+      asOf: "2026-10-26",
       verified: true,
     },
     {
-      value: "#4",
-      label: { "zh-TW": "App Store 教育類排行", en: "App Store Education ranking" },
-      period: { "zh-TW": "上線首月（2026 年 3 月）", en: "First month after launch (March 2026)" },
+      value: "#1",
+      label: { "zh-TW": "App Store・Google Play 教育類雙榜", en: "App Store & Google Play Education charts" },
+      asOf: "2026-10-26",
       verified: true,
     },
     {

@@ -10,7 +10,7 @@ import { PrimaryButton } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
 import { RelationshipBadge, StatusBadge } from "@/components/ui/StatusBadge";
 
-/** 旗艦區塊顯示的三項關鍵數據（註冊使用者、App Store 排行、App Store 評分） */
+/** 旗艦區塊顯示的三項關鍵數據（註冊使用者、教育類雙榜排行、App Store 評分） */
 const HIGHLIGHT_METRICS = [0, 1, 3];
 
 /**
