@@ -15,10 +15,13 @@ const source = join(root, "fonts", "NotoSansTC[wght].ttf");
 const output = join(root, "app", "fonts", "NotoSansTC-subset.woff2");
 const scanDirs = ["messages", "content", "components", "app", "lib"];
 const exts = new Set([".json", ".ts", ".tsx", ".mdx", ".md"]);
+// /platform 是獨立的整頁 HTML（自己載入 Google Fonts），不用官網的字型子集
+const skipDirs = new Set([join(root, "app", "platform"), join(root, "app", "api", "platform-contact")]);
 
 function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
+    if (skipDirs.has(path)) continue;
     if (statSync(path).isDirectory()) walk(path, files);
     else if (exts.has(extname(name))) files.push(path);
   }

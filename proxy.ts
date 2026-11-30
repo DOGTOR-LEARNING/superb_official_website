@@ -29,6 +29,6 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // 排除 API、Next 內部路徑、metadata 路由與所有帶副檔名的靜態檔案
-  matcher: ["/((?!api|_next|_vercel|sitemap.xml|robots.txt|manifest.webmanifest|llms.txt|llms-full.txt|.*\\..*).*)"],
+  // 排除 API、/platform（獨立的補習班平台介紹頁，不分語系）、/ingest（PostHog 反向代理）、Next 內部路徑、metadata 路由與所有帶副檔名的靜態檔案
+  matcher: ["/((?!api|platform|ingest|_next|_vercel|sitemap.xml|robots.txt|manifest.webmanifest|llms.txt|llms-full.txt|.*\\..*).*)"],
 };
