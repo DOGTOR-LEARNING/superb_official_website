@@ -1451,6 +1451,25 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .slot b{padding:7px 9px 0;font-size:12px}.slot span{padding:0 9px 6px;color:#4c5a6e}
 .slot em{font-style:normal;text-align:center;border-top:1px solid #eef2f1;color:#214e83;font-weight:700;padding:5px}
 .slot.on em{background:#214e83;color:#fff}
+.star-band{display:flex;align-items:center;gap:clamp(18px,3vw,36px);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(16px,2.4vw,26px);margin-bottom:14px}
+.star-badges{display:flex;gap:14px;flex:none}
+.star-badges img{width:clamp(96px,11vw,132px);height:auto;display:block}
+.star-copy h3{font-size:clamp(18px,2vw,22px);margin-bottom:6px}
+.star-copy p{color:var(--muted);font-size:15px;line-height:1.7}
+.star-copy b{color:var(--ink)}
+.star-copy ul{margin:8px 0 0;padding-left:1.2em;font-size:14.5px;color:var(--muted);line-height:1.7}
+.star-copy .star-note{font-size:13px;margin-top:6px}
+@media (max-width:720px){.star-band{flex-direction:column;align-items:flex-start}}
+.real-tag{display:inline-flex;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e4f1e7;color:#226244;margin-right:8px;white-space:nowrap}
+.browser.real{overflow:hidden}
+.real-shot{display:block;width:100%;height:auto}
+.hero2 h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--gold) 45%,transparent) 68%)}
+.h-trust{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 16px 10px 10px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.h-trust:hover{border-color:var(--accent)}
+.h-badges{display:flex;gap:8px;flex:none}
+.h-badges img{width:56px;height:56px;display:block}
+.h-trust-t{display:flex;flex-direction:column;line-height:1.45}
+.h-trust-t b{font-size:15px}.h-trust-t span{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1471,18 +1490,19 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 <section class="hero2" id="home">
   <div class="h-text">
     <span class="eyebrow">精湛教育平台・補習班 LINE 招生與教務</span>
-    <h1>家長用原本的 LINE <span>問課，</span><span>AI 先回，</span><span>招生人員</span><span>接著跟進</span></h1>
-    <p class="lead2">AI 依你核准的課程資料回答，遇到需要判斷的問題就交給行政。從追蹤試聽，到報名後的點名、請假與續班，都能在後台管理。</p>
+    <h1><span>把 LINE 官方帳號，</span><span>變成 <em>24 小時</em>的</span><span>招生櫃台</span></h1>
+    <p class="lead2">家長半夜傳來的問班，AI 依你核准的班級與學費資料秒回；需要判斷的，立刻交給人員接手。從試聽、報名到點名、續班，全在同一個後台。</p>
     <ul class="h-pts">
       <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>沿用現有 LINE 官方帳號</li>
       <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>家長、老師都不用裝 App</li>
-      <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>資料存放在台灣</li>
+      <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AI 只用你核准的資料回答</li>
     </ul>
     <div class="h-btns"><a class="btn-p" href="#contact" data-contact="hero">預約了解</a><a class="btn-s hero-overview" href="#overview">看招生到續班的流程</a></div>
+    <a class="h-trust" href="#security"><span class="h-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One 徽章" width="64" height="64"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One 徽章" width="64" height="64"></span><span class="h-trust-t"><b>已完成 CSA STAR 資安評估</b><span>CAIQ Level 1・AICM Level 1</span></span></a>
   </div>
   <div class="h-vis">
     <figure class="scene hero-scene">
-      <img src="/platform-scenes/reception.webp" alt="明亮的補習班教室裡，老師陪孩子練習並分享解題成果" width="1200" height="900" loading="lazy" decoding="async">
+      <img src="/platform-scenes/reception.webp" alt="明亮的補習班教室裡，老師陪孩子練習並分享解題成果" width="1200" height="900" fetchpriority="high" decoding="async">
       <figcaption>補習班教學情境示意</figcaption>
     </figure>
     <figure class="shot ph hero-chat" aria-label="家長在 LINE 的問班對話示意"><div class="phone"><div class="notch"></div><div class="ph-top"><span class="av">示</span>示範教育</div><div class="ph-body chatbg">
@@ -1628,81 +1648,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 <div class="msg p">板橋有國二理化嗎？多少錢</div>
 <div class="msg b">有的！板橋分校每週六 14:00–16:00 上課，每期 12 週 NT$9,600，含講義。想先試聽一堂嗎？</div>
 <div class="msg p">可以只上半期嗎</div>
-<div class="msg b">這個問題我幫您轉給行政人員確認，稍後由專人回覆您</div></div></div></figure><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>知識庫・文件分頁：正在編輯子文件，右側直接試問 AI</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/kb/docs/g8-science</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i on">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>知識庫</b><span class="tag warn">待補充問題 3</span><span class="sp"></span><span class="btn ghost">版本紀錄</span><span class="btn">發布變更</span></div>
-<div class="tabs kbtabs"><i class="on">文件</i><i>班級與學費</i></div>
-<div class="kb">
-  <div class="kb-tree">
-    <div class="t-m">補習班資訊</div><div class="t-c">本部地址與交通</div><div class="t-c">板橋分校</div>
-    <div class="t-m open">課程總覽</div><div class="t-c on">國二理化</div><div class="t-c">國二數學</div><div class="t-c">國三總複習</div><div class="t-add"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 新增子文件</div>
-    <div class="t-m">收費與規定</div><div class="t-c">退費辦法</div>
-    <div class="t-m">公告與異動</div><div class="t-c">颱風停課 <i class="exp">11/18 到期</i></div>
-    <div class="t-m">常見問答</div>
-  </div>
-  <div class="kb-ed">
-    <div class="crumb">課程總覽 <svg class="ic cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> <b>國二理化</b></div>
-    <div class="meta-row"><span class="fld">適用分校：<b>本部、板橋</b></span><span class="fld">生效：<b>長期</b></span><span class="tag warn">編輯中・未發布</span><span class="saved">已自動儲存・剛剛</span></div>
-    <div class="ed-tb"><i><b>B</b></i><i><em>I</em></i><i>H</i><i>• 清單</i><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 連結</i><i class="sep"></i><i class="hl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 引用班級與學費</i><span class="ed-who"><span class="ed-av">林</span>林主任 編輯中</span></div>
-    <div class="doc editing">
-      <p class="h">上課時間</p><p>每週三 19:00–21:00（本部 3 樓）、每週六 14:00–16:00（板橋）</p>
-      <p class="h">學費、時段與試聽</p><p><span class="ref">引用：班級與學費 <svg class="ic cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> 國二理化</span><br><span class="muted">數字不寫在文件裡，由班級與學費統一管理</span></p>
-      <p class="h">師資</p><p>林老師，教學 12 年</p>
-      <p class="h">教學特色</p><p>每單元結束有實驗示範與小考，段考前加開複習</p>
-      <p class="h new">半期與插班</p><p class="typing">目前不開放只上半期，第 4 週前可插班，學費依剩餘週數計算<span class="caret"></span></p>
-    </div>
-  </div>
-  <div class="kb-ai">
-    <div class="ai-h">AI 試問</div>
-    <div class="q">板橋有國二理化嗎？多少錢</div>
-    <div class="a">有，板橋每週六 14:00–16:00 上課，每期 12 週 NT$9,600，含講義。</div>
-    <div class="src">引用：班級與學費 <svg class="ic cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> 國二理化（板橋）</div>
-    <div class="q">可以只上半期嗎</div>
-    <div class="a miss">查無依據 <svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> 會轉真人</div>
-    <div class="btn sm">補進文件</div>
-    <div class="src">↑ 左側正在補寫「半期與插班」</div>
-    <div class="ai-in"><span>輸入問題試試看…</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></i></div>
-  </div>
-</div></div>
-  </div>
-</div></figure><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>AI 值班時段：平日、週六、週日各自設定，依台北時間</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/settings/ai-hours</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i on">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>AI 值班時段</b><span class="sp"></span><span class="aist on">● 現在 22:30・AI 值班中</span><span class="btn">儲存</span></div>
-<div class="set2">
-  <div class="pn"><div class="pn-h">回覆時段</div>
-    <div class="rad"><i></i><div><b>全天 24 小時</b><span>所有時間都由 AI 先回覆</span></div></div>
-    <div class="rad on"><i></i><div><b>依時段值班</b><span>平日、週六、週日各自設定 AI 值班的時段</span></div></div>
-    <div class="wk">
-      <div class="wk-h"><span></span><div><span style="left:0">8:00</span><span style="left:25%">12:00</span><span style="left:50%">16:00</span><span style="left:75%">20:00</span><span style="left:100%">24:00</span></div></div>
-      <div class="wk-r"><span>週一</span><div><i class="hm" style="left:37.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週二</span><div><i class="hm" style="left:37.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週三</span><div><i class="hm" style="left:37.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週四</span><div><i class="hm" style="left:37.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週五</span><div><i class="hm" style="left:37.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週六</span><div><i class="hm" style="left:12.5%;width:43.75%"></i></div></div>
-      <div class="wk-r"><span>週日</span><div></div></div>
-      <div class="wk-lg"><span><i class="hm"></i>人員上班（平日 14–21、週六 10–17）</span><span><i class="ai"></i>AI 值班</span></div>
-    </div>
-  </div>
-  <div class="pn"><div class="pn-h">值班時段外</div>
-    <div class="tgl-r"><div><b>標為「待真人接手」</b><span>AI 不回覆，對話進收件匣的待接手分頁，由人員回覆</span></div><span class="tgl on"><i></i></span></div>
-    <div class="tgl-r"><div><b>後台桌面通知</b><span>有人需要處理時，開著後台的人員會收到瀏覽器通知；已指派的對話只通知負責人</span></div><span class="tgl on"><i></i></span></div>
-    <div class="pn-h" style="margin-top:8px">AI 回答的依據</div>
-    <div class="who3">
-      <div><span class="idt nw">金額</span><b class="ai">只看班級與學費</b></div>
-      <div><span class="idt pr">分校專屬文件</span><b>優先於通用文件</b></div>
-      <div><span class="idt st">說法衝突</span><b>轉真人</b></div>
-    </div>
-  </div>
-</div></div>
-  </div>
-</div></figure></div>
+<div class="msg b">這個問題我幫您轉給行政人員確認，稍後由專人回覆您</div></div></div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>知識庫：文件上線狀態一目瞭然，右側直接試問 AI、補上答不出來的問題</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/kb</span></div><img class="real-shot" src="/platform-shots/kb-doc.webp" alt="知識庫文件頁：國二理化文件已上線，右側是 AI 試問與待補充問題" width="1440" height="860" loading="lazy" decoding="async"></div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>AI 值班時段：平日、週六、週日各自設定；時段外直接標為待真人接手</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/settings?tab=rules</span></div><img class="real-shot" src="/platform-shots/ai-hours.webp" alt="設定頁的 AI 自動回覆：AI 值班時段依平日、週六、週日設定，旁邊是到班與晚到通知規則" width="1440" height="860" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 <details class="feature-detail" open>
@@ -1715,37 +1661,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 <div class="msg p">國二數學現在報名有優惠嗎？</div>
 <div class="msg b">有的！11/30 前報名板橋國二數學 B，第一期學費折 NT$500。目前還有 3 個名額。</div>
 <div class="msg p">學費可以分期嗎</div>
-<div class="msg b">繳費方式我請招生老師跟您說明，稍後回覆您</div></div></div></figure><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>知識庫・班級與學費分頁：AI 唯一能引用的數字來源，共用同一個 AI 試問</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/kb/classes</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i on">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>知識庫</b><span class="tag warn">待補充問題 3</span><span class="sp"></span><span class="btn ghost">變更紀錄</span><span class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 新增方案</span></div>
-<div class="tabs kbtabs"><i>文件</i><i class="on">班級與學費</i></div>
-<div class="kb2"><div class="kb2-l">
-<div class="pg-h"><span class="seg"><i class="on">板橋</i><i>本部</i><i>全部</i></span></div>
-<table class="tb"><tr><th>班級</th><th>時段</th><th>每期</th><th>學費</th><th>繳費方式</th><th>人數</th><th>試聽名額</th><th>優惠</th></tr>
-<tr><td><b>國二數學 B</b></td><td>週五 19:00</td><td>12 週</td><td>NT$9,600</td><td>一次繳清</td><td>9 / 12</td><td>11/19 剩 2</td><td><span class="tag ok">11/30 前折 500</span></td></tr>
-<tr><td><b>國二理化</b></td><td>週六 14:00</td><td>12 週</td><td>NT$9,600</td><td>一次繳清</td><td>14 / 16</td><td>11/22 剩 1</td><td><span class="tag ok">11/30 前折 500</span></td></tr>
-<tr><td><b>國三總複習</b></td><td>週二、四 19:00</td><td>16 週</td><td>NT$15,800</td><td>一次・兩期</td><td>18 / 20</td><td class="muted">不開放</td><td class="muted">—</td></tr>
-</table>
-<div class="pn"><div class="pn-h">AI 草稿檢查（範例）</div>
-<p class="sumtxt">國二數學 B 每班上限 <span class="srcv">12 人<i>方案資料</i></span>，週五 <span class="srcv">19:00<i>方案資料</i></span>上課，<span class="srcv">11/30 前報名第一期折 NT$500<i>優惠</i></span>。<s class="bad">學費可分兩期繳</s></p>
-<div class="chk warn">「可分兩期」不在國二數學 B 的繳費方式中，已從草稿移除，請人員確認</div></div>
-</div>
-  <div class="kb-ai">
-    <div class="ai-h">AI 試問</div>
-    <div class="q">國二數學現在報名有優惠嗎？</div>
-    <div class="a">有，11/30 前報名板橋國二數學 B，第一期折 NT$500，目前還有 3 個名額。</div>
-    <div class="src">引用：班級與學費 <svg class="ic cr" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg> 國二數學 B（板橋）</div>
-    <div class="q">學費可以分期嗎</div>
-    <div class="a miss">國二數學 B 只設定一次繳清 <svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> 會轉真人</div>
-    <div class="btn sm">設定繳費方式</div>
-    <div class="ai-in"><span>輸入問題試試看…</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></i></div>
-  </div>
-</div></div>
-  </div>
-</div></figure></div>
+<div class="msg b">繳費方式我請招生老師跟您說明，稍後回覆您</div></div></div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>班級與學費：AI 只能引用這裡的學費、時段、名額與優惠</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/kb?tab=offerings</span></div><img class="real-shot" src="/platform-shots/kb-classes.webp" alt="知識庫的班級與學費分頁：各班上課時段、學費、教材費、繳費方式、名額與試聽時段" width="1440" height="860" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 <details class="feature-detail" open>
@@ -1754,51 +1670,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>真人接手收件匣</h4><span class="mkind base">基本模組</span></div>
   <p class="sf-desc">AI 轉過來的問題集中在一個收件匣，指派給對的人，一個都不漏；人員可直接傳圖片、PDF 與 LINE 貼圖。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>接手對話就暫停 AI，處理完一鍵交還 AI</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>右側直接改名稱、指派負責人、加標籤與備註</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI 轉真人或時段外的新訊息，後台跳出桌面通知</span></div></div>
-  <div class="shots"><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>接手對話、AI 已暫停，右側指派負責人、寫內部備註、直接綁定學生</figcaption><div class="browser inbox-demo">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/inbox/u8f2</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i on">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>收件匣</b><span class="seg"><i>全部</i><i class="on">待接手 4</i><i>我的 2</i><i>AI</i></span><span class="sp"></span><span class="tag oa">示範教育・本部</span></div>
-<div class="ib">
-  <div class="ib-list" role="region" aria-label="收件匣對話清單示意" tabindex="0">
-    <div class="ib-i on"><b>王小明爸爸 <span class="idt pr">家長</span></b><span class="tag warn">學習狀況</span><small>段考退步很多分，可以知道…</small><em>3 分鐘前</em></div>
-    <div class="ib-i"><b>王小明 <span class="idt st">學生</span></b><span class="tag">找老師</span><small>講義忘在教室了可以…</small><em>8 分鐘前</em></div>
-    <div class="ib-i"><b>陳媽媽 <span class="idt nw">新朋友</span></b><span class="tag">問班</span><small>可以只上半期嗎</small><em>12 分鐘前</em></div>
-    <div class="ib-i"><b>林小姐</b><span class="tag">個別狀況</span><small>孩子最近不想來…</small><em>1 小時前</em></div>
-    <div class="ib-i"><b>張先生</b><span class="tag">其他</span><small>發票抬頭可以改嗎</small><em>昨天</em></div>
-  </div>
-  <div class="ib-chat">
-    <div class="banner">林主任 已接手・AI 暫停回覆這個對話 <span class="btn sm ghost">交還 AI</span></div>
-    <div class="ib-messages" role="region" aria-label="收件匣對話內容示意" tabindex="0">
-      <div class="cm p">下週三理化課照常上嗎？</div>
-      <div class="cm b">照常上課喔！國二理化 A 週三 19:00–21:00，在本部 3 樓。<i>AI</i></div>
-      <div class="cm p">他這次段考退步很多分，可以知道是為什麼嗎？</div>
-      <div class="cm b">孩子的學習狀況需要老師個別了解，我已經轉給主任，稍後回覆您。<i>AI・已轉真人</i></div>
-      <div class="cm s">小明爸爸您好，我是林主任，我先看了小明這學期的小考成績……<i>林主任</i></div>
-    </div>
-    <div class="draftbox"><i class="ai-tag">AI 草稿</i><span>小明爸爸您好，小明這學期理化小考平均 76 分，退步主要在第 3 單元的計算題。我們可以先幫他安排一次診斷小考…</span><em>點一下帶入輸入框</em></div>
-    <div class="composer2"><span class="att" title="附件"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg></span><span class="ph">輸入訊息，或附上圖片、檔案、貼圖…</span><span class="btn sm">送出</span></div>
-  </div>
-  <div class="ib-side" role="region" aria-label="聊天室設定與備註示意" tabindex="0">
-    <div class="side-h">聊天室</div>
-    <div class="kv"><span>顯示名稱</span><b class="ed">王小明爸爸 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></b></div>
-    <div class="kv"><span>官方帳號</span><b><span class="tag oa">示範教育・本部</span></b></div>
-    <div class="kv"><span>指派給</span><b class="dd">林主任 <svg class="ic dd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></b></div>
-    <div class="kv"><span>狀態</span><b class="dd">人員處理中 <svg class="ic dd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></b></div>
-    <div class="kv"><span>AI 回覆</span><b>已暫停・林主任接手</b></div>
-    <div class="kv"><span>標籤</span><b><span class="tag warn">學習狀況</span> <span class="muted"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></b></div>
-    <div class="side-h">備註</div>
-    <div class="memo">上期數學 68 分，建議安排小考診斷<i>內部備註・林主任・11/23</i></div>
-    <div class="memo add"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 新增備註</div>
-    <div class="lockd"><div class="lk-h"><span>綁定學生</span><em>模組 04 開放</em></div>
-      <div class="lk-b"><div class="kv"><span>綁定學生</span><b>王小明・國二</b></div><div class="kv"><span>班級</span><b>理化 A、數學 B</b></div></div></div>
-    <div class="lockd"><div class="lk-h"><span>招生歷程</span><em>模組 03 開放</em></div>
-      <div class="lk-b"><div class="tl"><b>9/02 問班</b>想加強理化</div><div class="tl"><b>9/12 報名</b>國二理化 A</div></div></div>
-  </div>
-</div></div>
-  </div>
-</div></figure><figure class="shot ph"><figcaption><span class="who parent">家長・手機</span>一般問題 AI 直接回答，問到孩子的學習狀況才轉真人</figcaption><div class="phone"><div class="notch"></div><div class="ph-top"><span class="av">示</span>示範教育</div><div class="ph-body chatbg">
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>收件匣：AI 查無依據就轉真人；右側接手對話、指派負責人、綁定學生</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/inbox</span></div><img class="real-shot" src="/platform-shots/inbox.webp" alt="收件匣：家長問能否只上半期，AI 查無依據轉為待真人接手，右側可接手對話、指派負責人與綁定學生" width="1440" height="900" loading="lazy" decoding="async"></div></figure><figure class="shot ph"><figcaption><span class="who parent">家長・手機</span>一般問題 AI 直接回答，問到孩子的學習狀況才轉真人</figcaption><div class="phone"><div class="notch"></div><div class="ph-top"><span class="av">示</span>示範教育</div><div class="ph-body chatbg">
 <div class="msg p">下週三理化課照常上嗎？</div>
 <div class="msg b">照常上課喔！國二理化 A 週三 19:00–21:00，在本部 3 樓。</div>
 <div class="msg p">他這次段考退步很多分，可以知道是為什麼嗎？</div>
@@ -1868,65 +1740,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>來源成效報表</h4><span class="mkind add">附加模組</span></div>
   <p class="sf-desc">各來源、分校、科目的問班、試聽、報名數與每筆報名的取得成本並排比較。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>主任每月填入花費，系統算出取得成本</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>知道哪個來源最划算，下一筆預算放對地方</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>人工更正來源要寫理由，原本的紀錄會保留</span></div></div>
-  <div class="shots"><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>來源成效：哪個來源最划算（數字為情境範例）</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/sources</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i on">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>招生來源成效</b><span class="seg"><i class="on">11 月</i><i>本學期</i></span><span class="seg"><i class="on">全部分校</i><i>板橋</i><i>本部</i></span><span class="sp"></span><span class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 建立來源連結</span></div>
-<div class="sec-lbl">成效</div>
-<table class="tb src-t"><tr><th>來源活動</th><th>分校・科目</th><th>花費</th><th>問班</th><th>試聽</th><th>報名</th><th>報名率</th><th>每筆報名成本</th></tr>
-<tr><td><b>Meta 廣告・國二冬季招生</b></td><td>板橋・數學</td><td>NT$100,000</td><td>180</td><td>35</td><td>12</td><td>6.7%</td><td><b>NT$8,333</b></td></tr>
-<tr><td><b>傳單・國中校門</b></td><td>本部・理化</td><td>NT$12,000</td><td>40</td><td>14</td><td>6</td><td>15.0%</td><td><b class="good">NT$2,000</b></td></tr>
-<tr><td><b>同學介紹</b> <span class="manual">人員標記</span></td><td>全部</td><td>—</td><td>22</td><td>15</td><td>9</td><td>40.9%</td><td>—</td></tr>
-<tr><td><b>官網</b></td><td>全部</td><td>—</td><td>31</td><td>8</td><td>3</td><td>9.7%</td><td>—</td></tr>
-</table>
-<div class="sec-div"></div>
-<div class="sec-lbl">來源<span class="muted">（4 個，與上方成效相同）</span></div>
-<div class="src-list">
-<div class="src-q"><div class="lk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div><b>Meta 廣告・國二冬季招生</b><span>go.精湛教育平台.tw/c/meta-bq-math</span><span class="muted">貼在廣告的按鈕連結</span></div><span class="btn sm ghost">複製連結</span></div>
-<div class="src-q"><div class="qr sm"></div><div><b>傳單・國中校門</b><span>go.精湛教育平台.tw/c/flyer-hq-sci</span><span class="muted">印在傳單上，掃描後記錄來源並加入好友</span></div><span class="btn sm ghost">下載 QR</span></div>
-<div class="src-q"><div class="lk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>同學介紹</b><span>沒有專屬連結，加入後由人員手動標記</span><span class="muted">在好友名單旁「設定介紹人」，選擇是哪位同學介紹的</span></div><span class="btn sm ghost">到好友名單</span></div>
-<div class="src-q"><div class="lk-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></div><div><b>官網</b><span>go.精湛教育平台.tw/c/website</span><span class="muted">放在官網的「加入 LINE」按鈕</span></div><span class="btn sm ghost">複製連結</span></div>
-</div></div>
-  </div>
-</div></figure><figure class="shot web"><figcaption><span class="who staff">補習班人員・網頁</span>主任儀表板</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/dashboard</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i on">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>營運報表</b><span class="seg"><i class="on">本月</i><i>上月</i><i>本學期</i></span><span class="sp"></span><span class="seg"><i>本部</i><i>板橋</i><i class="on">全部</i></span></div>
-<div class="dsh"><div class="dsh-l">
-<div class="kpi4"><div><span>在籍學生</span><b>312</b><em class="up">↑26 人</em></div><div><span>本月新生</span><b>30</b><em class="up">↑8 比上月</em></div><div><span>本月退班</span><b>4</b><em>上月 5</em></div><div><span>續班率</span><b>81%</b><em class="dn">↓3%</em></div></div>
-<div class="kpi4"><div><span>行銷花費</span><b>NT$112K</b><em>Meta 100K・傳單 12K</em></div><div><span>每位新生成本</span><b>NT$3,733</b><em class="up">↓ NT$420</em></div><div><span>問班 <svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> 報名</span><b>11%</b><em class="up">↑2%</em></div><div><span>AI 自動回覆率</span><b>78%</b><em class="up">↑4%</em></div></div>
-<div class="dash2">
-  <div class="pn"><div class="pn-h">在籍學生人數（近 6 個月）</div>
-    <div class="vbars"><div><i style="height:62%"></i><em>271</em><span>6月</span></div><div><i style="height:58%"></i><em>264</em><span>7月</span></div><div><i style="height:70%"></i><em>281</em><span>8月</span></div><div><i style="height:80%"></i><em>295</em><span>9月</span></div><div><i style="height:76%"></i><em>286</em><span>10月</span></div><div class="on"><i style="height:92%"></i><em>312</em><span>11月</span></div></div></div>
-  <div class="pn"><div class="pn-h">本月新生從哪裡來（共 30 人）</div>
-    <div class="hb"><span>Meta 廣告</span><i style="width:100%"></i><em>12</em></div>
-    <div class="hb"><span>同學介紹</span><i style="width:75%"></i><em>9</em></div>
-    <div class="hb"><span>傳單</span><i style="width:50%"></i><em>6</em></div>
-    <div class="hb"><span>官網</span><i style="width:25%"></i><em>3</em></div></div>
-</div>
-<div class="dash2">
-  <div class="pn"><div class="pn-h">家長最常問的問題</div>
-    <div class="hb"><span>上課時間</span><i style="width:100%"></i><em>38</em></div>
-    <div class="hb"><span>收費</span><i style="width:55%"></i><em>21</em></div>
-    <div class="hb"><span>試聽</span><i style="width:45%"></i><em>17</em></div>
-    <div class="hb"><span>補課</span><i style="width:30%"></i><em>11</em></div></div>
-  <div class="pn"><div class="pn-h">LINE 推播用量（預估）</div><div class="q-big">3,720 <small>/ 6,000 則</small></div><div class="meter"><i style="width:62%"></i></div><span class="muted">到班通知 2,410・公告 860・提醒 450<br>依官方帳號方案估算，月底約 5,900 則<br>本月新加入 46・封鎖 3</span></div>
-</div></div>
-  <div class="kb-ai">
-    <div class="ai-h">AI 問報表</div>
-    <div class="q">這個月板橋問班為什麼變少？</div>
-    <div class="a">板橋本月問班 9 筆，比上月少 6 筆。主要差在「國一英文」：上月有傳單活動帶來 5 筆，本月沒有。另外週末時段額滿後，有 3 位家長因時段不合沒有預約試聽。</div>
-    <div class="src">依據：來源成效、試聽預約</div>
-    <div class="btn sm">加開週末試聽時段</div>
-    <div class="ai-in"><span>問報表任何問題…</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></i></div>
-  </div>
-</div></div>
-  </div>
-</div></figure></div>
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>招生來源：每個活動的接觸、問班、試聽、報名與每筆報名成本</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/sources</span></div><img class="real-shot" src="/platform-shots/sources.webp" alt="招生來源列表：FB 廣告、地推、傳單、官網與舊生介紹各自的問班、試聽、報名數與報名成本" width="1440" height="780" loading="lazy" decoding="async"></div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>營運報表：招生成效、漏斗與各分校比較</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/dashboard</span></div><img class="real-shot" src="/platform-shots/dashboard.webp" alt="營運報表：有效問班、試聽率、報名率、每筆報名成本、招生漏斗與各分校比較" width="1440" height="900" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 
@@ -1948,28 +1762,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>招生總覽與跟進清單</h4><span class="mkind add">附加模組</span></div>
   <p class="sf-desc">一眼看到每個階段有多少人，以及今天需要跟進的人與原因。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>從加入好友到報名的每一段轉換率</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>逾時未聯絡、試聽後沒回覆、只加好友沒問班，自動列出</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>每一筆跟進都附上建議的動作</span></div></div>
-  <div class="shots"><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>招生漏斗與今天要跟進的人</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm/overview</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i on">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>招生總覽</b><span class="seg"><i class="on">本月</i><i>上月</i></span><span class="sp"></span><span class="seg"><i class="on">全部分校</i><i>本部</i><i>板橋</i></span></div>
-<div class="pipe">
-  <div class="pp"><span>加入好友</span><b>120</b></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
-  <div class="pp"><span>問班諮詢</span><b>64</b><em>53%</em></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
-  <div class="pp"><span>已聯絡</span><b>30</b><em>47%</em></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
-  <div class="pp"><span>已約試聽</span><b>18</b><em>60%</em></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
-  <div class="pp"><span>已試聽</span><b>12</b><em>67%</em></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
-  <div class="pp on"><span>已報名</span><b>7</b><em>58%</em></div>
-</div>
-<div class="fu"><div class="fu-h">今天要跟進 <b>4</b> 位</div>
-  <div class="fu-r"><span class="why w1">逾時未聯絡</span><b>陳媽媽</b><span class="muted">國二數學・問班 26 小時還沒人聯絡</span><span class="btn sm">查看擬好的訊息</span></div>
-  <div class="fu-r"><span class="why w2">試聽後未回覆</span><b>黃小姐</b><span class="muted">國二理化・試聽後 2 天沒有回覆</span><span class="btn sm">傳送試聽回饋</span></div>
-  <div class="fu-r"><span class="why w3">只加好友</span><b>Annie</b><span class="muted">加好友 5 天還沒問過課程</span><span class="btn sm ghost">傳送課程介紹</span></div>
-  <div class="fu-r"><span class="why w4">考慮中</span><b>吳爸爸</b><span class="muted">國三理化・說要比較其他補習班</span><span class="btn sm ghost">安排主任回電</span></div>
-</div></div>
-  </div>
-</div></figure></div>
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>招生名單：今天要跟進誰、哪些已經逾時，一頁看完</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm</span></div><img class="real-shot" src="/platform-shots/crm-today.webp" alt="招生名單的今日跟進：每位家長的階段、分校、科目、來源、負責人與下次聯絡時間" width="1440" height="860" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 <details class="feature-detail" open>
@@ -1978,55 +1771,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>名單看板與名單卡片</h4><span class="mkind add">附加模組</span></div>
   <p class="sf-desc">家長在 LINE 留下的資料自動建成名單，招生歷程一路累積。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI 從對話整理年級、學校、科目與時段，人員確認後寫入</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>依家長的積極程度排序</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI 依家長在意的點擬好跟進訊息，數字只來自方案資料</span></div></div>
-  <div class="shots"><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>名單看板：AI 依意向排序，每張卡片顯示目前階段的重點</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i on">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>招生名單</b><span class="seg"><i class="on">依意向排序</i><i>依時間</i></span><span class="sp"></span><span class="btn ghost">匯出</span><span class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 新增</span></div>
-<div class="kanban">
-  <div class="col"><div class="col-h">新問班 <i>3</i></div>
-    <div class="kc hot"><b>陳媽媽 <span class="heat h3">高</span></b><small>國二・數學</small><em class="sum">問了試聽時間與學費，在意小班</em><em class="warn">逾時 26 小時未聯絡</em></div>
-    <div class="kc"><b>周先生 <span class="heat h1">低</span></b><small>國一・英文</small><em class="sum">只問了地址</em></div></div>
-  <div class="col"><div class="col-h">已聯絡 <i>2</i></div>
-    <div class="kc"><b>吳爸爸 <span class="heat h2">中</span></b><small>國三・理化</small><em class="sum">比較中，擔心會考時間不夠</em></div></div>
-  <div class="col"><div class="col-h">已約試聽 <i>2</i></div>
-    <div class="kc"><b>李媽媽 <span class="heat h3">高</span></b><small>國一・英文</small><em class="sum">11/21 19:00 試聽</em></div></div>
-  <div class="col"><div class="col-h">已試聽 <i>1</i></div>
-    <div class="kc"><b>黃小姐 <span class="heat h3">高</span></b><small>國二・理化</small><em class="sum">AI 回饋已送出，等待回覆</em></div></div>
-  <div class="col"><div class="col-h">已報名 <i>4</i></div>
-    <div class="kc ok"><b>吳媽媽</b><small>國二・數學</small><em><svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> 已建立學生</em></div></div>
-</div>
-<div class="funnel"><span>本月未成交原因</span><b>時段不合 3</b><b>學費 2</b><b>距離 1</b><em>招生季前可再聯絡 4 位</em></div></div>
-  </div>
-</div></figure><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>名單卡片：AI 填好欄位、累積階段歷程；跟進草稿的數字只來自方案資料</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm/lead/l882</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i on">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><span class="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> 招生名單</span><b>陳媽媽</b><span class="heat h3">意向高</span><span class="tag">新問班</span><span class="sp"></span><span class="btn ghost">指派給我</span><span class="btn">轉為已聯絡</span></div>
-<div class="ld">
-  <div class="pn">
-    <div class="pn-h">AI 從對話整理 <span class="ai-tag">AI</span><span class="tag warn">2 項待確認</span></div>
-    <div class="ffx"><span>家長</span><b>陳媽媽</b><span>電話</span><b>0912-345-678 <span class="tag warn">待確認</span></b><span>孩子</span><b>國二・女兒</b><span>學校</span><b>建國國中 <span class="tag warn">待確認</span></b><span>科目</span><b>數學</b><span>可上課</span><b>平日晚上</b><span>來源</span><b>Meta 廣告・國二冬季招生</b><span>分校</span><b>板橋</b></div>
-    <div class="pn-h" style="margin-top:6px">家長在意的點</div>
-    <div class="cares"><span>小班制</span><span>學費</span><span>女兒數學段考 62 分</span></div>
-    <div class="chk warn">AI 建議的值都出現在家長原文裡；可逐項<b>確認</b>、<b>改用</b>或<b>忽略</b>，也能按「從對話整理」重新擷取</div>
-  </div>
-  <div class="pn">
-    <div class="pn-h">招生歷程 <span class="muted" style="font-weight:400">每進入一個階段，AI 依該階段資料寫一段摘要</span></div>
-    <div class="tl2 done"><b>11/17 問班建檔</b><span>女兒國二數學段考 62 分，想找平日晚上的小班；問了試聽時間與學費，詢問能否分期。</span></div>
-    <div class="tl2 next"><b>試聽後</b><span>老師的試聽評估與建議班級，會在這裡整理成一段摘要</span></div>
-    <div class="tl2 next"><b>報名</b><span>整段歷程帶進學生檔案，班導第一天就知道學生背景</span></div>
-    <div class="pn-h">建議下一步</div>
-    <div class="draft"><span class="ai-tag">AI 草稿</span>陳媽媽您好，我是示範板橋的周老師。國二數學班每班上限 <span class="srcv">12 人<i>課程資料</i></span>，老師能照顧到每位同學。這週三 <span class="srcv">19:00 還有 2 個試聽名額<i>試聽名額</i></span>，您方便帶晴晴來試聽嗎？學費與繳費方式我可以當面跟您說明。
-      <div class="chk ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 草稿中的人數與時段都來自班級與學費資料</div>
-      <div class="chk warn">家長問「可以分期嗎」：方案資料未設定分期，AI 不回答，已標記給招生人員</div>
-      <div class="rp-act"><span class="btn ghost sm">修改</span><span class="btn sm">送出</span></div></div>
-  </div>
-</div></div>
-  </div>
-</div></figure></div>
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>名單看板：每個階段有誰，AI 擷取的資料待確認一眼看到</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm?view=board</span></div><img class="real-shot" src="/platform-shots/crm-board.webp" alt="招生名單看板：只加好友、問班、已聯絡、已約試聽四欄，卡片標示逾時與 AI 擷取待確認" width="1440" height="900" loading="lazy" decoding="async"></div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>名單頁：AI 從對話擷取年級與學校，人員確認或忽略；階段歷程自動累積</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/crm</span></div><img class="real-shot" src="/platform-shots/lead.webp" alt="名單頁：家長資料、AI 從對話擷取待確認的年級與學校、階段摘要、跟進與來源" width="1440" height="860" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 <details class="feature-detail" open>
@@ -2078,32 +1823,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>學生檔案與家長綁定</h4><span class="mcode add">模組 04</span><span class="mkind add">附加模組</span></div>
   <p class="sf-desc">一位學生可綁多位家長與學生本人，各自選擇要收哪些通知；學號、大頭照與老師備註都在同一頁。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>補習班學號依你的規則自動配號，發過的號碼不重複使用</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>一位學生可同時上多個班，跨分校也行</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>家長把綁定碼傳進 LINE 對話，確認就綁好</span></div></div>
-  <div class="shots"><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>學生檔案：LINE 綁定與各自的通知設定</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/students/s1024</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i on">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><span class="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> 學生</span><span class="stu-av">明</span><b>王小明</b><span class="tag">學號 HQ113024</span><span class="tag">國二</span><span class="tag">建國國中</span><span class="sp"></span><span class="btn ghost">產生綁定碼</span><span class="btn chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>開啟對話</span><span class="btn">編輯資料</span></div>
-<div class="tabs"><i class="on">總覽</i><i>出缺勤</i><i>作業成績</i><i>請假</i><i>學習報告</i><i>備註</i></div>
-<div class="st-grid2">
-  <div class="pn">
-    <div class="pn-h">LINE 綁定（3 人）</div>
-    <table class="tb bind"><tr><th>對象</th><th>身分</th><th>到班</th><th>作業</th><th>成績</th><th>公告</th><th>繳費・續班</th><th></th></tr>
-    <tr><td><b>王小明爸爸</b> <span class="tag ok">主要聯絡人</span></td><td><span class="role mgr">家長</span></td><td class="on">●</td><td class="off">○</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="muted"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></td></tr>
-    <tr><td><b>王小明媽媽</b></td><td><span class="role mgr">家長</span></td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="off">○</td><td class="muted"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></td></tr>
-    <tr><td><b>王小明</b>（本人）</td><td><span class="role hr">學生</span></td><td class="na">—</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="na">—</td><td class="muted"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></td></tr>
-    <tr><td class="muted">王奶奶</td><td><span class="tag warn">家長碼已發出，未綁定</span></td><td colspan="5" class="muted">綁定碼 11/25 到期</td><td class="muted">撤銷</td></tr>
-    </table>
-    <div class="rule">● 會收到・○ 本人關閉・— 該身分不適用（學生不收到班與繳費通知）</div>
-  </div>
-  <div class="pn"><div class="pn-h">班級（2 班）</div><div class="li">國二理化 A・本部・林老師・週三 19:00</div><div class="li">國二數學 B・板橋・陳老師・週五 19:00</div>
-    <div class="pn-h" style="margin-top:6px">老師備註</div><div class="li note"><b>計算題要提醒寫過程</b>，<span class="red">段考前加強浮力單元</span>。<i>林老師・11/20</i></div>
-    <div class="pn-h" style="margin-top:6px">本月概況</div><div><span class="stat"><b>11/12</b><span>出席</span></span><span class="stat"><b>95%</b><span>作業</span></span><span class="stat"><b>82</b><span>數學</span></span></div>
-    <div class="pn-h" style="margin-top:6px">兄弟姊妹</div><div class="li">王小美・國一・板橋分校（共用爸爸、媽媽的綁定）</div>
-    <div class="pn-h" style="margin-top:6px">招生歷程（從 CRM 帶入）</div><div class="li">9/09 試聽評估：觀念清楚、計算慢，建議國二理化 A</div></div>
-</div></div>
-  </div>
-</div></figure><figure class="shot ph"><figcaption><span class="who parent">家長・手機</span>家長把綁定碼傳進對話，確認後就綁好</figcaption><div class="phone"><div class="notch"></div><div class="ph-top"><span class="av">示</span>示範教育</div><div class="ph-body chatbg">
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>學生檔案：學號、大頭照、老師備註、多個班級，家長與學生本人的 LINE 綁定</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/students</span></div><img class="real-shot" src="/platform-shots/student.webp" alt="學生頁：學號、生日、年級、學校、所屬分校、老師備註，右側是家長與學生本人的 LINE 綁定與開啟對話" width="1440" height="900" loading="lazy" decoding="async"></div></figure><figure class="shot ph"><figcaption><span class="who parent">家長・手機</span>家長把綁定碼傳進對話，確認後就綁好</figcaption><div class="phone"><div class="notch"></div><div class="ph-top"><span class="av">示</span>示範教育</div><div class="ph-body chatbg">
 <div class="msg p">A7K2Q9</div>
 <div class="flex"><div class="fx-h">確認綁定</div><div class="fx-b"><b>王小明・國二</b><p>示範本部<br>身分：家長</p><span>確認後會收到小明的到班、成績與公告通知</span></div><div class="fx-btn">確認綁定</div><div class="fx-btn ghost">不是我的孩子</div></div>
 <div class="msg p">確認綁定</div>
@@ -2231,39 +1951,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <div class="sf-top"><h4>班級管理</h4><span class="mkind base">平台基本功能</span></div>
   <p class="sf-desc">每個班級的老師、教室、上課時段和學生名單集中在一頁；點名、請假、補課都以這份名單為準。</p>
   <div class="tiles"><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>新增班級時依上課日，自動排好整學期的課堂</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>勾選同步，學費方案一起建到知識庫，AI 馬上答得出</span></div><div class="tile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>名冊直接加入、移出學生，跨分校上課也行；轉班留下紀錄</span></div></div>
-  <div class="shots"><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>班級名單：誰在這個班、誰教、在哪裡上課</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/classes/g8-sci-a</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i on">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>班級</b><span class="seg"><i class="on">本學期 12 班</i><i>已結束</i></span><span class="sp"></span><span class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 新增班級</span></div>
-<div class="cls">
-  <div class="cls-list">
-    <div class="cls-i on"><b>國二理化 A</b><span>週三 19:00・林老師</span><em>20 / 20</em></div>
-    <div class="cls-i"><b>國二數學 B</b><span>週五 19:00・陳老師</span><em>9 / 12</em></div>
-    <div class="cls-i"><b>國二理化 B</b><span>週六 14:00・周老師</span><em>14 / 16</em></div>
-    <div class="cls-i"><b>國三總複習</b><span>週二、四 19:00・林老師</span><em>18 / 20</em></div>
-    <div class="cls-i"><b>國一英文 B</b><span>週五 19:30・王老師</span><em>14 / 16</em></div>
-    <div class="cls-i new"><b>小高一數學</b><span>12/7 開課・陳老師</span><em>6 / 15</em></div>
-  </div>
-  <div class="cls-d">
-    <div class="pg-h"><b>國二理化 A</b><span class="tag ok">上課中</span><span class="tag">本部</span><span class="sp"></span><span class="btn ghost">編輯班級</span><span class="btn ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 加入學生</span><span class="btn exp-open">匯出名冊 <svg class="ic dd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
-    <div class="exp-menu"><span>Excel 名單（含家長聯絡方式）</span><span>列印點名表（PDF）</span><span>只匯出學生姓名</span></div>
-    <div class="cls-info"><div><span>授課老師</span><b>林老師</b></div><div><span>助教</span><b>吳助教</b></div><div><span>上課時段</span><b>每週三 19:00–21:00</b></div><div><span>教室</span><b>本部 3 樓 301</b></div><div><span>期間</span><b>9/3 – 11/26・12 週</b></div><div><span>人數</span><b>20 / 20・額滿</b></div></div>
-    <table class="tb roster"><tr><th>座號</th><th>學生</th><th>學校・年級</th><th>主要聯絡人</th><th>電話</th><th>入班</th><th>狀態</th></tr>
-    <tr><td>01</td><td><b>陳小安</b></td><td>建國國中・國二</td><td>陳媽媽</td><td>0912-xxx-301</td><td>9/3</td><td><span class="st ok">在班</span></td></tr>
-    <tr><td>02</td><td><b>李小華</b></td><td>和平國中・國二</td><td>李爸爸</td><td>0921-xxx-118</td><td>9/3</td><td><span class="st ok">在班</span></td></tr>
-    <tr><td>03</td><td><b>林○宇</b></td><td>建國國中・國二</td><td>林媽媽</td><td>0918-xxx-552</td><td>9/3</td><td><span class="st ok">在班</span></td></tr>
-    <tr><td>04</td><td><b>王小明</b></td><td>建國國中・國二</td><td>王小明爸爸</td><td>0937-xxx-640</td><td>9/12</td><td><span class="st ok">在班</span></td></tr>
-    <tr><td>05</td><td><b>黃○恩</b></td><td>大同國中・國二</td><td>黃媽媽</td><td>0955-xxx-027</td><td>10/8</td><td><span class="st warn">插班・第 6 週</span></td></tr>
-    <tr><td>06</td><td><b>張○廷</b></td><td>和平國中・國二</td><td>張爸爸</td><td>0960-xxx-913</td><td>9/3</td><td><span class="st">轉出 <svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> 國二理化 B</span></td></tr>
-    <tr><td>07</td><td><b>丁○耘</b></td><td>江翠國中・國二</td><td>丁媽媽</td><td>0919-xxx-264</td><td>9/3</td><td><span class="st ok">在班・所屬板橋</span></td></tr>
-    </table>
-    <div class="rule">共 20 人。手機號碼依角色權限遮蔽，主任與行政可看完整號碼</div>
-  </div>
-</div></div>
-  </div>
-</div></figure></div>
+  <div class="shots"><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>班級頁：名冊直接加入、移出學生，課堂出缺勤一起看</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/classes</span></div><img class="real-shot" src="/platform-shots/class.webp" alt="班級頁：國二數學資優的名冊與前後三週課堂的到班、晚到、未到、請假人數" width="1440" height="760" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 
@@ -2476,23 +2164,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 <tr><td>黃小姐</td><td><span class="br-b bq">板橋</span></td><td>國二理化</td><td>已試聽</td></tr>
 </table>
 <div class="rule">本部、桃園的名單不會出現，網址改成其他分校也會被擋下</div></div>
-</div></figure><figure class="shot web full"><figcaption><span class="who staff">補習班人員・網頁</span>人員與角色：一個人可以在不同分校有不同角色</figcaption><div class="browser">
-  <div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/settings/members</span></div>
-  <div class="app">
-    <div class="sb"><div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" transform="rotate(45 16 16)" fill="#2868A6"/><rect x="12" y="12" width="8" height="8" rx="2" transform="rotate(45 16 16)" fill="#F3B338"/></svg>精湛教育平台</div><div class="sb-org">示範教育・本部</div><div class="sb-i">營運報表</div><div class="sb-i">收件匣</div><div class="sb-i">招生名單</div><div class="sb-i">試聽</div><div class="sb-i">招生來源</div><div class="sb-i">知識庫</div><div class="sb-i">學生</div><div class="sb-i">班級與課堂</div><div class="sb-i">點名</div><div class="sb-i">請假</div><div class="sb-i">補課</div><div class="sb-i">作業成績</div><div class="sb-i">學習報告</div><div class="sb-i">公告聯絡簿</div><div class="sb-i">續班與繳費</div><div class="sb-i">流失預警</div><div class="sb-i on">設定</div></div>
-    <div class="main">
-<div class="pg-h"><b>人員與角色</b><span class="brsw">全部分校 <svg class="ic dd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="sp"></span><span class="btn ghost">角色權限表</span><span class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 邀請人員</span></div>
-<table class="tb"><tr><th>姓名</th><th>角色與範圍</th><th>可看班級</th><th>雙重驗證</th><th>最後登入</th><th></th></tr>
-<tr><td><b>張總監</b></td><td><span class="role hq">總部管理員</span><span class="scope">全集團</span></td><td class="muted">全部</td><td><span class="tag ok">已啟用</span></td><td>今天</td><td class="muted">編輯</td></tr>
-<tr><td><b>林主任</b></td><td><span class="role mgr">分校主任</span><span class="scope">本部</span></td><td class="muted">本部全部</td><td><span class="tag ok">已啟用</span></td><td>今天</td><td class="muted">編輯</td></tr>
-<tr><td><b>黃主任</b></td><td><span class="role mgr">分校主任</span><span class="scope">板橋</span><br><span class="role tch">任課老師</span><span class="scope">本部</span></td><td class="muted">板橋全部、本部國三數學 A</td><td><span class="tag ok">已啟用</span></td><td>昨天</td><td class="muted">編輯</td></tr>
-<tr><td><b>許小姐</b></td><td><span class="role ofc">行政櫃台</span><span class="scope">板橋</span></td><td class="muted">板橋全部</td><td><span class="tag warn">未啟用</span></td><td>今天</td><td class="muted">編輯</td></tr>
-<tr><td><b>周先生</b></td><td><span class="role sal">招生人員</span><span class="scope">本部、板橋</span></td><td class="muted">—</td><td><span class="tag ok">已啟用</span></td><td>3 天前</td><td class="muted">編輯</td></tr>
-<tr><td><b>林老師</b></td><td><span class="role hr">班導</span><span class="scope">本部</span></td><td class="muted">國二理化 A</td><td><span class="tag ok">已啟用</span></td><td>今天</td><td class="muted">編輯</td></tr>
-</table>
-<div class="rule">分校主任以上必須啟用雙重驗證・人員離職時停用帳號即可，資料仍保留在分校</div></div>
-  </div>
-</div></figure></div>
+</div></figure><figure class="shot web full real"><figcaption><span class="who staff">補習班人員・網頁</span><span class="real-tag">實際畫面</span>人員與角色：每個人在各分校的角色、授課班級、LINE 配對與雙重驗證</figcaption><div class="browser real"><div class="bz-top"><i></i><i></i><i></i><span class="url">app.精湛教育平台.tw/settings?tab=staff</span></div><img class="real-shot" src="/platform-shots/staff.webp" alt="設定頁的人員與角色：每位人員在各分校的角色、授課班級、LINE 配對、雙重驗證與狀態" width="1440" height="860" loading="lazy" decoding="async"></div></figure></div>
   </div>
 </details>
 
@@ -2504,8 +2176,12 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
     <div><h2>資料安全與個資</h2><p class="sec-p">保護補習班管理的學生成績、家庭與聯絡資料。</p></div>
   </div>
+  <div class="star-band">
+    <div class="star-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One：Self-Assessment 徽章" width="160" height="160" loading="lazy" decoding="async"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One：Self-Assessment 徽章" width="160" height="160" loading="lazy" decoding="async"></div>
+    <div class="star-copy"><h3>已完成 CSA STAR 資安評估</h3><p>本產品已完成雲端安全聯盟（CSA）STAR 計畫的 <b>CAIQ Level 1</b> 與 <b>AICM Level 1</b> 資安評估，逐項說明雲端服務與 AI 系統的安全控制措施。</p><ul><li><b>CAIQ</b>：雲端服務的資安控制問卷</li><li><b>AICM</b>：針對 AI 系統的資安控制矩陣</li></ul><p class="star-note">Level 1 為自我評估（Self-Assessment）。</p></div>
+  </div>
   <div class="sec6">
-    <div class="scard"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.7-9A5.7 5.7 0 0 1 17 8a5 5 0 0 1-.3 10H7Z"/><path d="m10 13 1.5 1.5L14 12"/></svg></span><h3>資料存放在台灣</h3><p>Google Cloud 台灣區域，全程加密</p></div>
+    <div class="scard"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>全程加密</h3><p>傳輸與儲存的資料都加密</p></div>
     <div class="scard"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="10" r="4"/><path d="m11 13 8 8m-3-3 2-2m-4 0 2-2"/></svg></span><h3>分校、角色分權</h3><p>每個人只看到該看的資料</p></div>
     <div class="scard"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/></svg></span><h3>查看都有紀錄</h3><p>誰看過、匯出過，隨時可查</p></div>
     <div class="scard"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></span><h3>AI 只拿必要資料</h3><p>姓名、電話先換成代號</p></div>
@@ -2553,7 +2229,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
       <details class="qa" open><summary>需要換掉現在的 LINE 官方帳號嗎？</summary><p>不用。平台直接接上你現有的官方帳號，家長不需要重新加好友。如果帳號已經接了其他機器人，我們會協助搬移或一起運作。</p></details>
       <details class="qa" open><summary>家長、學生、老師需要下載 App 嗎？</summary><p>不需要。家長與學生在 LINE 裡完成所有操作；老師用手機打開 LINE 裡的頁面就能點名與回饋；補習班人員使用網頁後台。</p></details>
       <details class="qa" open><summary>AI 答錯怎麼辦？</summary><p>AI 只依你核准的課程資料與方案資料回答，價格、優惠、名額都只能引用你設定的內容。查不到依據、或涉及退費與孩子個別狀況的問題，一律交給人員。跟進訊息、試聽回饋、月報都由人員確認後才送出。</p></details>
-      <details class="qa" open><summary>資料放在哪裡？安全嗎？</summary><p>資料存放於 Google Cloud 台灣區域，依角色與分校控管權限，查看與匯出都有紀錄。詳見「資料安全與個資」。</p></details>
+      <details class="qa" open><summary>資料安全嗎？有經過資安評估嗎？</summary><p>本產品已完成 CSA STAR CAIQ Level 1 與 AICM Level 1 資安評估。資料全程加密，依角色與分校控管權限，查看與匯出都有紀錄。詳見「資料安全與個資」。</p></details>
     </div>
     <div class="faq-group">
       <h3>導入與費用</h3>
