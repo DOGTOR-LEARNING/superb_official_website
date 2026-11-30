@@ -32,7 +32,7 @@ function trackingScript(target: string | null): string {
   var props=${props};
   posthog.init(${JSON.stringify(POSTHOG_KEY)},{api_host:${JSON.stringify(POSTHOG_HOST)},ui_host:'https://us.posthog.com',defaults:'2025-05-24',capture_pageleave:true,persistence:'localStorage+cookie',cross_subdomain_cookie:true,session_recording:{maskAllInputs:true}});
   props.platform_compact=matchMedia('(width < ${PLATFORM_DESKTOP_MIN_WIDTH}px)').matches;
-  props.platform_blocked=false;
+  props.platform_blocked=props.platform_compact;
   posthog.register(props);
   posthog.capture('web_platform_view',props);
 })();

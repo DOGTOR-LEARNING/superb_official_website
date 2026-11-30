@@ -1385,29 +1385,33 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .hero-scene img{min-height:290px}
   .hero-chat .phone{box-shadow:0 9px 20px #0d213940}
 }
+.m-gate{display:none}
 @media (width < ${PLATFORM_DESKTOP_MIN_WIDTH}px){
-  .topbar{padding-inline:16px;gap:10px}
-  .tb-cta{min-height:44px;white-space:nowrap}
-  .tb-btn,.tb-brand,.tb-div,.sidebar,.layout.drawer-open .scrim,
-  .content > section:not(#home,#why,#contact),.hero-scene,.hero-overview{display:none}
-  .layout,.layout.collapsed{grid-template-columns:minmax(0,1fr)}
-  .content{max-width:640px;padding:0 clamp(16px,4vw,24px) 32px}
-  .hero2{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 0 0;border:0}
-  .hero2 h1{font-size:clamp(26px,6.8vw,40px);line-height:1.35;text-wrap:balance;margin:8px 0 12px}
-  .lead2{font-size:16px;line-height:1.65}
-  .h-pts{font-size:14px;margin:12px 0 16px;gap:4px 12px}
-  .h-vis{display:block}
-  .h-vis .hero-chat{max-width:420px;margin:0 auto}
-  .hero-chat .ph-top{font-size:13px;padding:14px 10px 8px}
-  .hero-chat .ph-body{padding:9px;gap:6px;font-size:14px}
-  .hero-chat .msg{padding:5px 8px}
-  .hero-chat figcaption{justify-content:center}
-  .sec#why{margin-top:30px;padding-top:26px}
-  .desktop-preview{display:block;margin-top:18px;color:var(--muted);font-size:14px}
-  .desktop-preview button{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:9px 0;cursor:pointer;text-decoration:underline}
-  #desktop-copy-status{overflow-wrap:anywhere}
-  .sec.contact{margin-top:24px;padding:22px 18px}
+  .topbar,.layout,.to-flow{display:none!important}
+  .m-gate{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100dvh}
+  .mg-logo{height:40px;width:auto}
+  .m-gate h1{font-size:clamp(27px,7.4vw,36px);line-height:1.32;letter-spacing:-.02em;margin:8px 0 0}
+  .m-gate h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--gold) 45%,transparent) 68%)}
+  .mg-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6}
+  .mg-pts li{display:flex;gap:8px;align-items:flex-start}
+  .mg-pts .ic{color:var(--accent);margin-top:5px;width:16px;height:16px}
+  .mg-trust{display:flex;align-items:center;gap:12px}
+  .mg-card{align-self:stretch;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:6px}
+  .mg-card .mg-ic{width:30px;height:30px;color:var(--accent)}
+  .mg-card h2{font-size:19px}
+  .mg-card p{color:var(--muted);font-size:15px;line-height:1.7}
+  .mg-card .btn-p{padding:10px 22px;border:0;font:inherit;font-weight:700}
+  #desktop-copy-status{font-size:14px;overflow-wrap:anywhere}
+  #desktop-copy-status:empty{display:none}
+  .mg-or{color:var(--muted);font-size:15px;margin-top:6px}
+  .m-gate .btn-s{padding:10px 22px;font-weight:700}
 }
+.to-flow{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:40;display:inline-flex;align-items:center;gap:6px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--action);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgb(22 50 71 / .22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1)}
+.to-flow.show{opacity:1;transform:none;pointer-events:auto}
+.to-flow:hover{background:#1f5488}
+.to-flow:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.to-flow .ic{width:18px;height:18px}
+body.cm-lock .to-flow{display:none}
 @media (prefers-reduced-motion:reduce){.layout,.ng-t{transition:none}}
 
 /* ---- 精湛教育平台：品牌標誌、Lucide 圖示、正式平台色票（補教平台設計規範 §2、§5） ---- */
@@ -1473,6 +1477,25 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
+<div class="m-gate" id="m-gate">
+  <img class="mg-logo" src="/superb-education-platform.svg" alt="精湛教育平台・Superb Education Platform" width="217" height="61">
+  <h1>把 LINE 官方帳號，<br>變成 <em>24 小時</em>的招生櫃台</h1>
+  <ul class="mg-pts">
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>家長在原本的 LINE 問班，AI 依你核准的資料秒回</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>需要判斷的問題，立刻交給人員接手</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>招生、點名、請假到續班，都在同一個後台</li>
+  </ul>
+  <div class="mg-trust"><span class="h-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One 徽章" width="64" height="64"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One 徽章" width="64" height="64"></span><span class="h-trust-t"><b>已完成 CSA STAR 資安評估</b><span>CAIQ Level 1・AICM Level 1</span></span></div>
+  <div class="mg-card">
+    <svg class="ic mg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+    <h2>請用電腦開啟完整介紹</h2>
+    <p>完整介紹有大量後台的實際畫面，手機螢幕看不清楚。請把網址傳到電腦，或用橫放的平板打開。</p>
+    <button class="btn-p" id="desktop-copy" type="button">複製網址</button>
+    <p id="desktop-copy-status" role="status"></p>
+  </div>
+  <p class="mg-or">想直接聊聊？</p>
+  <a class="btn-s" href="#contact" data-contact="mobile-gate">預約了解</a>
+</div>
 <div class="topbar">
   <button class="tb-btn" id="navToggle" aria-label="收合或展開導覽列" aria-controls="sidebar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
   <a class="tb-logo" href="#home" aria-label="精湛教育平台・回到頁首"><img class="logo-c" src="/superb-education-platform.svg" alt="精湛教育平台・Superb Education Platform" width="217" height="61"></a><span class="tb-div"></span><span class="tb-brand">補習班 LINE 招生與教務平台</span>
@@ -1603,11 +1626,6 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   </div>
 </section>
 
-<div class="desktop-preview">
-  <p>想看完整後台操作示意？可以把連結帶到電腦或橫放的平板繼續看。</p>
-  <button id="desktop-copy" type="button">複製網址</button>
-  <p id="desktop-copy-status" role="status"></p>
-</div>
 
 <!-- 暫停顯示模組總覽
 <section class="sec" id="modules">
@@ -2250,15 +2268,21 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
   </main>
 </div>
+<a class="to-flow" id="to-flow" href="#overview" aria-label="回到招生到續班的流程圖"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>回到流程</span></a>
 <script>
 (function(){
+  var toFlow=document.getElementById('to-flow'),flowSec=document.getElementById('overview');
+  if(toFlow&&flowSec&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){toFlow.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(flowSec);
+  }
   var copy=document.getElementById('desktop-copy'),status=document.getElementById('desktop-copy-status');
   copy.addEventListener('click',async function(){
     try{
-      await navigator.clipboard.writeText(location.href);
+      var url=location.href;try{url=decodeURI(url);}catch(x){}
+      await navigator.clipboard.writeText(url);
       status.textContent='已複製網址';
     }catch(e){
-      status.textContent='請長按網址複製：'+location.href;
+      var u=location.href;try{u=decodeURI(u);}catch(x){}status.textContent='請長按網址複製：'+u;
     }
     if(window.posthog&&posthog.capture)posthog.capture('web_platform_copy_link');
   });
