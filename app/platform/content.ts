@@ -1474,6 +1474,10 @@ body.cm-lock .to-flow{display:none}
 .h-badges img{width:56px;height:56px;display:block}
 .h-trust-t{display:flex;flex-direction:column;line-height:1.45}
 .h-trust-t b{font-size:15px}.h-trust-t span{font-size:13px;color:var(--muted)}
+.ng:has(.ng-a.c1){--pc:var(--c1);--ps:var(--c1s)}.ng:has(.ng-a.c2){--pc:var(--c2);--ps:var(--c2s)}.ng:has(.ng-a.c3){--pc:var(--c3);--ps:var(--c3s)}
+.ng:has(.ng-a.c4){--pc:var(--c4);--ps:var(--c4s)}.ng:has(.ng-a.c5){--pc:var(--c5);--ps:var(--c5s)}.ng:has(.ng-a.c6){--pc:var(--c6);--ps:var(--c6s)}
+.nv.sub.active-sub{background:color-mix(in srgb,var(--ps) 55%,transparent);color:var(--pc);font-weight:600;box-shadow:inset 2px 0 color-mix(in srgb,var(--pc) 55%,transparent)}
+.nv{transition:background .16s,color .16s}
 </style>
 </head>
 <body>
@@ -2329,11 +2333,37 @@ body.cm-lock .to-flow{display:none}
     var target=openLinkedSection(location.hash);
     if(target) target.scrollIntoView();
   });
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-      var id=e.target.id;Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===id);});}});},{rootMargin:'-20% 0px -70% 0px'});
-    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s);});
+  // 依閱讀位置標示側欄：章節亮起，目前小節淺淺亮起，側欄跟著捲到目前位置
+  var sb=document.getElementById('sidebar');
+  var marks=[].slice.call(document.querySelectorAll('main section[id], main .subf[id]')).filter(function(el){return links[el.id];});
+  var curSec=null,curSub=null,ticking=false;
+  function keepVisible(a){
+    if(!a||!sb||a.offsetParent===null)return;
+    var lr=a.getBoundingClientRect(),sr=sb.getBoundingClientRect();
+    if(lr.top<sr.top+48||lr.bottom>sr.bottom-48){
+      sb.scrollTo({top:sb.scrollTop+(lr.top-sr.top)-sr.height/3,behavior:'smooth'});
+    }
   }
+  function update(){
+    ticking=false;
+    var line=window.innerHeight*0.3,sec=null,sub=null;
+    marks.forEach(function(el){
+      if(el.offsetParent===null)return;
+      var box=el.classList.contains('subf')?(el.closest('.feature-detail')||el):el,r=box.getBoundingClientRect();
+      if(r.top<=line&&r.bottom>line){if(el.classList.contains('subf'))sub=el.id;else sec=el.id;}
+    });
+    if(sec===curSec&&sub===curSub)return;
+    curSec=sec;curSub=sub;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===sec);
+      links[k].classList.toggle('active-sub',k===sub);
+    });
+    keepVisible(links[sub]||links[sec]);
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
 })();
 </script>
 </body>
