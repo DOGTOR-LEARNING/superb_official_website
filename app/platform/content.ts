@@ -1390,6 +1390,18 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 }
 .iv{position:relative;border-radius:16px;overflow:hidden;background:#0d2139;box-shadow:0 18px 40px rgb(22 50 71 / .16);aspect-ratio:16/9;max-width:1080px}
 .iv video{display:block;width:100%;height:100%;object-fit:contain;background:#0d2139}
+.iv-play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;padding:16px;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(180deg,rgb(13 33 57 / .15),rgb(13 33 57 / .55))}
+.iv-ring{display:grid;place-items:center;width:clamp(72px,11vw,112px);aspect-ratio:1;border-radius:50%;background:var(--action,#2868a6);box-shadow:0 0 0 10px rgb(255 255 255 / .28),0 14px 34px rgb(0 0 0 / .35);transition:transform .2s ease,box-shadow .2s ease}
+.iv-ring svg{display:block;width:44%;height:44%;fill:#fff}
+.iv-label{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgb(13 33 57 / .72);padding:8px 20px;border-radius:999px;text-align:center;line-height:1.4}
+.iv-label b{font-size:clamp(16px,1.9vw,20px)}
+.iv-label span{font-size:13px;opacity:.85}
+.iv-play:hover .iv-ring{transform:scale(1.07);box-shadow:0 0 0 14px rgb(255 255 255 / .34),0 16px 38px rgb(0 0 0 / .4)}
+.iv-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.iv.playing .iv-play{display:none}
+.iv.mg-video{padding:0}
+.iv.mg-video .iv-play{gap:10px}
+.iv.mg-video .iv-label{padding:6px 14px}
 .iv-note{color:var(--muted);font-size:14px;margin-top:10px}
 .mg-video{align-self:stretch;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0d2139;box-shadow:0 10px 24px rgb(22 50 71 / .16)}
 .m-gate{display:none}
@@ -1496,7 +1508,7 @@ body.cm-lock .to-flow{display:none}
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>需要判斷的問題，立刻交給人員接手</li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>招生、點名、請假到續班，都在同一個後台</li>
   </ul>
-  <video class="mg-video" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="mobile-gate"></video>
+  <div class="iv mg-video"><button type="button" class="iv-play" aria-label="播放三分鐘介紹影片"><span class="iv-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5v13L18 12z"/></svg></span><span class="iv-label"><b>播放三分鐘介紹影片</b><span>3:13・有聲音</span></span></button><video playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="mobile-gate"></video></div>
   <div class="mg-trust"><span class="h-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One 徽章" width="64" height="64"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One 徽章" width="64" height="64"></span><span class="h-trust-t"><b>已完成 CSA STAR 資安評估</b><span>CAIQ Level 1・AICM Level 1</span></span></div>
   <div class="mg-card">
     <svg class="ic mg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
@@ -1553,7 +1565,7 @@ body.cm-lock .to-flow{display:none}
 <section class="sec" id="intro-video">
   <div class="sec-h"><h2>三分鐘看懂精湛教育平台</h2>
   <p class="sec-p">從家長半夜傳來的問班、試聽跟進，到點名、請假與期末續班，用一支影片帶你走一遍。</p></div>
-  <div class="iv"><video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="intro"></video></div>
+  <div class="iv"><button type="button" class="iv-play" aria-label="播放三分鐘介紹影片"><span class="iv-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5v13L18 12z"/></svg></span><span class="iv-label"><b>播放三分鐘介紹影片</b><span>3:13・有聲音</span></span></button><video playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="intro"></video></div>
   <p class="iv-note">有聲音，建議開啟喇叭或戴耳機觀看。</p>
 </section>
 
@@ -2307,6 +2319,9 @@ body.cm-lock .to-flow{display:none}
   });
   document.querySelectorAll('video[data-video]').forEach(function(v){
     var started=false,done=false;
+    var wrap=v.closest('.iv'),pb=wrap&&wrap.querySelector('.iv-play');
+    if(pb)pb.addEventListener('click',function(){wrap.classList.add('playing');v.controls=true;var r=v.play();if(r&&r.catch)r.catch(function(){});});
+    v.addEventListener('playing',function(){v.controls=true;if(wrap)wrap.classList.add('playing');});
     v.addEventListener('play',function(){
       document.querySelectorAll('video[data-video]').forEach(function(o){if(o!==v)o.pause();});
       if(!started){started=true;if(window.posthog&&posthog.capture)posthog.capture('web_platform_video_play',{placement:v.dataset.video});}
