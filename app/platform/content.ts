@@ -1,6 +1,9 @@
 // 不公開的頁面：沒有任何站內連結、不在 sitemap、不寫進 robots.txt（寫了反而會洩漏網址），
 // 只靠 noindex 標頭與 meta 擋搜尋引擎。內容是獨立的整頁 HTML，原樣輸出。
 export const PLATFORM_DESKTOP_MIN_WIDTH = 1024
+// 產品介紹影片（3 分 13 秒）。放在不公開列出物件的儲存空間，網址只出現在這個不被索引的頁面。
+// 儲存位置 gs://superb-platform-media（專案 dogtor-454402）：只開放讀取單一物件、不能列出清單，檔名用亂碼。
+export const INTRO_VIDEO_URL = 'https://storage.googleapis.com/superb-platform-media/v/L0BUGYaniuq4vBrw.mp4'
 
 export const PLATFORM_HTML = String.raw`<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -1385,6 +1388,10 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .hero-scene img{min-height:290px}
   .hero-chat .phone{box-shadow:0 9px 20px #0d213940}
 }
+.iv{position:relative;border-radius:16px;overflow:hidden;background:#0d2139;box-shadow:0 18px 40px rgb(22 50 71 / .16);aspect-ratio:16/9;max-width:1080px}
+.iv video{display:block;width:100%;height:100%;object-fit:contain;background:#0d2139}
+.iv-note{color:var(--muted);font-size:14px;margin-top:10px}
+.mg-video{align-self:stretch;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0d2139;box-shadow:0 10px 24px rgb(22 50 71 / .16)}
 .m-gate{display:none}
 @media (width < ${PLATFORM_DESKTOP_MIN_WIDTH}px){
   .topbar,.layout,.to-flow{display:none!important}
@@ -1489,6 +1496,7 @@ body.cm-lock .to-flow{display:none}
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>需要判斷的問題，立刻交給人員接手</li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>招生、點名、請假到續班，都在同一個後台</li>
   </ul>
+  <video class="mg-video" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="mobile-gate"></video>
   <div class="mg-trust"><span class="h-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One 徽章" width="64" height="64"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One 徽章" width="64" height="64"></span><span class="h-trust-t"><b>已完成 CSA STAR 資安評估</b><span>CAIQ Level 1・AICM Level 1</span></span></div>
   <div class="mg-card">
     <svg class="ic mg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
@@ -1509,7 +1517,7 @@ body.cm-lock .to-flow{display:none}
 <div class="layout" id="layout">
   <aside class="sidebar" id="sidebar" aria-label="網站導覽">
     <div class="sb-head"><b>精湛教育平台</b><span>補習班 LINE 招生與教務</span></div>
-    <nav class="sb-nav"><a class="nv" href="#home">首頁</a><a class="nv" href="#overview">招生到續班的流程</a><a class="nv" href="#why">導入後的六個改變</a><!-- <a class="nv" href="#modules">模組總覽</a> --><div class="ng"><div class="ng-row"><a class="nv ng-a c1" href="#ai">一、AI 客服</a><button class="ng-t" aria-expanded="true" aria-controls="ai-list" aria-label="展開或收合AI 客服"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="ai-list"><a class="nv sub" href="#ai-service">AI 家長客服</a><a class="nv sub" href="#offers">班級與學費管理</a><a class="nv sub" href="#inbox">真人接手收件匣</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c2" href="#source">二、招生來源追溯</a><button class="ng-t" aria-expanded="true" aria-controls="source-list" aria-label="展開或收合招生來源追溯"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="source-list"><a class="nv sub" href="#friends">好友來源名單</a><a class="nv sub" href="#links">來源連結與 QR Code</a><a class="nv sub" href="#roi">來源成效報表</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c3" href="#crm">三、招生 CRM</a><button class="ng-t" aria-expanded="true" aria-controls="crm-list" aria-label="展開或收合招生 CRM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="crm-list"><a class="nv sub" href="#followup">招生總覽與跟進清單</a><a class="nv sub" href="#pipeline">名單看板與名單卡片</a><a class="nv sub" href="#trial">試聽預約與試聽回饋</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c4" href="#family">四、學生與家長服務</a><button class="ng-t" aria-expanded="true" aria-controls="family-list" aria-label="展開或收合學生與家長服務"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="family-list"><a class="nv sub" href="#students">學生檔案與家長綁定</a><a class="nv sub" href="#grades">作業成績與家長查詢</a><a class="nv sub" href="#reports">AI 月學習報告</a><a class="nv sub" href="#notices">公告與聯絡簿</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c5" href="#daily">五、出缺勤與日常行政</a><button class="ng-t" aria-expanded="true" aria-controls="daily-list" aria-label="展開或收合出缺勤與日常行政"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="daily-list"><a class="nv sub" href="#classes">班級管理</a><a class="nv sub" href="#attendance">到班點名與通知</a><a class="nv sub" href="#leave">LINE 請假</a><a class="nv sub" href="#makeup">補課安排</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c6" href="#manage">六、續班與經營管理</a><button class="ng-t" aria-expanded="true" aria-controls="manage-list" aria-label="展開或收合續班與經營管理"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="manage-list"><a class="nv sub" href="#renewal">續班與繳費提醒</a><a class="nv sub" href="#retention">流失預警</a><a class="nv sub" href="#branches">多分校管理</a></div></div><a class="nv" href="#security">資料安全與個資</a><a class="nv" href="#onboarding">導入流程</a><a class="nv" href="#pricing">方案與費用</a><a class="nv" href="#faq">常見問題</a><a class="nv cta" href="#contact" data-contact="sidebar">預約了解</a></nav>
+    <nav class="sb-nav"><a class="nv" href="#home">首頁</a><a class="nv" href="#intro-video">三分鐘介紹影片</a><a class="nv" href="#overview">招生到續班的流程</a><a class="nv" href="#why">導入後的六個改變</a><!-- <a class="nv" href="#modules">模組總覽</a> --><div class="ng"><div class="ng-row"><a class="nv ng-a c1" href="#ai">一、AI 客服</a><button class="ng-t" aria-expanded="true" aria-controls="ai-list" aria-label="展開或收合AI 客服"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="ai-list"><a class="nv sub" href="#ai-service">AI 家長客服</a><a class="nv sub" href="#offers">班級與學費管理</a><a class="nv sub" href="#inbox">真人接手收件匣</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c2" href="#source">二、招生來源追溯</a><button class="ng-t" aria-expanded="true" aria-controls="source-list" aria-label="展開或收合招生來源追溯"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="source-list"><a class="nv sub" href="#friends">好友來源名單</a><a class="nv sub" href="#links">來源連結與 QR Code</a><a class="nv sub" href="#roi">來源成效報表</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c3" href="#crm">三、招生 CRM</a><button class="ng-t" aria-expanded="true" aria-controls="crm-list" aria-label="展開或收合招生 CRM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="crm-list"><a class="nv sub" href="#followup">招生總覽與跟進清單</a><a class="nv sub" href="#pipeline">名單看板與名單卡片</a><a class="nv sub" href="#trial">試聽預約與試聽回饋</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c4" href="#family">四、學生與家長服務</a><button class="ng-t" aria-expanded="true" aria-controls="family-list" aria-label="展開或收合學生與家長服務"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="family-list"><a class="nv sub" href="#students">學生檔案與家長綁定</a><a class="nv sub" href="#grades">作業成績與家長查詢</a><a class="nv sub" href="#reports">AI 月學習報告</a><a class="nv sub" href="#notices">公告與聯絡簿</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c5" href="#daily">五、出缺勤與日常行政</a><button class="ng-t" aria-expanded="true" aria-controls="daily-list" aria-label="展開或收合出缺勤與日常行政"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="daily-list"><a class="nv sub" href="#classes">班級管理</a><a class="nv sub" href="#attendance">到班點名與通知</a><a class="nv sub" href="#leave">LINE 請假</a><a class="nv sub" href="#makeup">補課安排</a></div></div><div class="ng"><div class="ng-row"><a class="nv ng-a c6" href="#manage">六、續班與經營管理</a><button class="ng-t" aria-expanded="true" aria-controls="manage-list" aria-label="展開或收合續班與經營管理"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ng-l" id="manage-list"><a class="nv sub" href="#renewal">續班與繳費提醒</a><a class="nv sub" href="#retention">流失預警</a><a class="nv sub" href="#branches">多分校管理</a></div></div><a class="nv" href="#security">資料安全與個資</a><a class="nv" href="#onboarding">導入流程</a><a class="nv" href="#pricing">方案與費用</a><a class="nv" href="#faq">常見問題</a><a class="nv cta" href="#contact" data-contact="sidebar">預約了解</a></nav>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main class="content">
@@ -1524,7 +1532,7 @@ body.cm-lock .to-flow{display:none}
       <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>家長、老師都不用裝 App</li>
       <li><svg class="ic hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AI 只用你核准的資料回答</li>
     </ul>
-    <div class="h-btns"><a class="btn-p" href="#contact" data-contact="hero">預約了解</a><a class="btn-s hero-overview" href="#overview">看招生到續班的流程</a></div>
+    <div class="h-btns"><a class="btn-p" href="#contact" data-contact="hero">預約了解</a><a class="btn-s hero-overview" href="#intro-video">看三分鐘介紹影片</a></div>
     <a class="h-trust" href="#security"><span class="h-badges"><img src="/platform-badges/csa-star-caiq-level-one.png" alt="CSA STAR Level One 徽章" width="64" height="64"><img src="/platform-badges/csa-star-aicm-level-one.png" alt="CSA STAR for AI Level One 徽章" width="64" height="64"></span><span class="h-trust-t"><b>已完成 CSA STAR 資安評估</b><span>CAIQ Level 1・AICM Level 1</span></span></a>
   </div>
   <div class="h-vis">
@@ -1540,6 +1548,13 @@ body.cm-lock .to-flow{display:none}
 <div class="msg b staff"><b>招生老師接手</b>您好！可以先安排這週六試聽，再聊適合孩子的上課方案。</div>
     </div></div><figcaption>後台跟進示意｜已聯絡，待確認試聽</figcaption></figure>
   </div>
+</section>
+
+<section class="sec" id="intro-video">
+  <div class="sec-h"><h2>三分鐘看懂精湛教育平台</h2>
+  <p class="sec-p">從家長半夜傳來的問班、試聽跟進，到點名、請假與期末續班，用一支影片帶你走一遍。</p></div>
+  <div class="iv"><video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="/platform-scenes/intro-video-poster.webp" src="${INTRO_VIDEO_URL}" data-video="intro"></video></div>
+  <p class="iv-note">有聲音，建議開啟喇叭或戴耳機觀看。</p>
 </section>
 
 <section class="sec" id="overview">
@@ -2289,6 +2304,15 @@ body.cm-lock .to-flow{display:none}
       var u=location.href;try{u=decodeURI(u);}catch(x){}status.textContent='請長按網址複製：'+u;
     }
     if(window.posthog&&posthog.capture)posthog.capture('web_platform_copy_link');
+  });
+  document.querySelectorAll('video[data-video]').forEach(function(v){
+    var started=false,done=false;
+    v.addEventListener('play',function(){
+      document.querySelectorAll('video[data-video]').forEach(function(o){if(o!==v)o.pause();});
+      if(!started){started=true;if(window.posthog&&posthog.capture)posthog.capture('web_platform_video_play',{placement:v.dataset.video});}
+    });
+    v.addEventListener('ended',function(){if(!done){done=true;if(window.posthog&&posthog.capture)posthog.capture('web_platform_video_complete',{placement:v.dataset.video});}});
+    v.addEventListener('contextmenu',function(e){e.preventDefault();});
   });
   var layout=document.getElementById('layout'),btn=document.getElementById('navToggle'),scrim=document.getElementById('scrim');
   var mq=window.matchMedia('(max-width: 900px)');
