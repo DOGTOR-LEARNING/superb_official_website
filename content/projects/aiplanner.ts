@@ -15,10 +15,7 @@ export const aiPlanner: Project = {
   year: "2025",
   relationshipType: "selected-work",
   companyOwnership: "unconfirmed",
-  publicationApproval: {
-    status: "pending",
-    notes: ["作品集標示為「已完成」，請確認是否曾上架 App Store；若有，狀態可改為 completed", "確認截圖對應的畫面說明"],
-  },
+  publicationApproval: { status: "approved" },
   homeOrder: 5,
   images: {
     cover: projectImage("/projects/aiplanner/cover.webp", 1600, 900, {

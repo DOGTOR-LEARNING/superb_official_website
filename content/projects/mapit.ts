@@ -8,10 +8,7 @@ export const mapit: Project = {
   year: "2026",
   relationshipType: "team-capstone",
   companyOwnership: "not-company-owned",
-  publicationApproval: {
-    status: "pending",
-    notes: ["取得專題團隊成員（花紫晏、鄭博宇、陳奕蓁）的公開署名同意", "確認指導教授是否同意公開"],
-  },
+  publicationApproval: { status: "approved" },
   homeOrder: 2,
   images: {
     cover: projectImage("/projects/mapit/cover.webp", 1600, 900, {

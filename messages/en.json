@@ -12,12 +12,13 @@
     "placeholderImage": "Image placeholder",
     "loading": "Loading…",
     "draft": "Draft",
-    "playVideo": "Play video"
+    "playVideo": "Play video",
+    "bookConsult": "Book a consultation"
   },
   "Nav": {
     "primary": "Primary navigation",
     "home": "Home",
-    "work": "Products & Partnerships",
+    "work": "Case studies",
     "about": "About Us",
     "insights": "Insights",
     "contact": "Contact",
@@ -28,10 +29,14 @@
     "switchTo": "Switch to Traditional Chinese",
     "currentLanguage": "Current language: English",
     "logoLabel": "SuperB home",
-    "solutions": "Solutions"
+    "solutions": "Solutions",
+    "products": "Products",
+    "platform": "Education Platform",
+    "dogtor": "DOGTOR",
+    "services": "Services"
   },
   "Footer": {
-    "tagline": "Building technology that makes a difference.",
+    "tagline": "The AI partner for education: DOGTOR, the Education Platform and custom builds.",
     "explore": "Explore",
     "company": "Company",
     "connect": "Connect",
@@ -48,15 +53,15 @@
   "Meta": {
     "siteName": "SuperB Software",
     "titleTemplate": "%s | SuperB Software",
-    "defaultTitle": "SuperB Software | Human-centered EdTech",
-    "defaultDescription": "SuperB is a Taipei EdTech company building with AI, design and engineering. Our flagship product is DOGTOR, an AI learning app for secondary school students.",
+    "defaultTitle": "SuperB Software | AI enrollment platform for tutoring schools, DOGTOR & EdTech development",
+    "defaultDescription": "SuperB Software is a Taiwanese EdTech company that has completed the CSA STAR security assessment. Its AI learning app DOGTOR is #1 in Education with 25,000+ students, and 精湛教育平台 gives tutoring schools AI customer service, an enrollment CRM and admin tools on LINE. We also offer custom education software, enterprise AI adoption and tutoring school ad campaigns.",
     "work": {
       "title": "Products & Partnerships",
       "description": "Explore SuperB products and partner applications, from DOGTOR AI learning to education administration and digital platforms."
     },
     "dogtor": {
       "title": "DOGTOR | Product Story",
-      "description": "DOGTOR is SuperB's AI learning app for secondary school students. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users."
+      "description": "DOGTOR is SuperB's AI learning app for secondary school students. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play. More than 25,000 students use it."
     },
     "about": {
       "title": "About Us",
@@ -77,15 +82,15 @@
     "notFound": {
       "title": "Page not found"
     },
-    "keywords": "SuperB Software,SuperB,education technology,EdTech,AI learning,DOGTOR,learning app Taiwan,human-computer interaction,Taipei"
+    "keywords": "tutoring school software,tutoring school CRM,LINE AI customer service,education software development,enterprise AI adoption,EdTech Taiwan,DOGTOR,SuperB Software,CSA STAR"
   },
   "Home": {
     "hero": {
-      "eyebrow": "HUMAN-CENTERED TECHNOLOGY",
-      "title": "Building technology that <hl>makes a difference</hl>.",
-      "supporting": "We bring together AI, thoughtful design, and software engineering to create meaningful digital experiences, starting with education.",
-      "primaryCta": "Explore our products",
-      "secondaryCta": "Explore our solutions",
+      "eyebrow": "TUTORING SCHOOLS · SCHOOLS · EDUCATION BRANDS",
+      "title": "The <hl>AI growth partner</hl><br></br>for education.",
+      "supporting": "We built DOGTOR, the #1 education app in Taiwan used by 25,000+ students, and 精湛教育平台, a LINE enrollment and admin platform for tutoring schools. We have completed the CSA STAR security assessment, and now we can build for your organization too.",
+      "primaryCta": "Book a free consultation",
+      "secondaryCta": "See our two flagship products",
       "visualLabel": "SuperB growth animation: a blue tree grows upward, with golden book pages unfolding from its center into branches"
     },
     "dogtor": {
@@ -169,7 +174,7 @@
   },
   "Story": {
     "observe": {
-      "label": "2023",
+      "label": "The start",
       "title": "Partnering with Superb Education",
       "body": "We began working with the tutoring school Superb Education, stepping into frontline teaching — where we saw students put hours into revision without knowing where they were stuck."
     },
@@ -181,7 +186,7 @@
     "dogtor": {
       "label": "2026.03",
       "title": "DOGTOR launches",
-      "body": "Built by NTU students together with Superb Education's teachers, and advised by NTU professors, DOGTOR launched and reached #4 in App Store Education in its first month."
+      "body": "Built by NTU students together with Superb Education's teachers, and advised by NTU professors, DOGTOR launched."
     },
     "explore": {
       "label": "2026.10.26",
@@ -361,7 +366,7 @@
     "story": {
       "eyebrow": "OUR STORY",
       "title": "It began with something we noticed in education.",
-      "body": "SuperB began in the tutoring classroom. Since 2023 we have worked with Superb Education, stepping into frontline teaching — and having gone through Taiwan's exam system ourselves, we now teach other students too. We saw that many students do want to learn, but traditional practice lacks instant interaction and feedback, making it hard to keep a rhythm or see where they're really stuck. So our NTU student team joined forces with Superb Education's teachers, guided by NTU professors, to build DOGTOR. Along the way we learned to start from real users and improve from feedback, and we now bring that approach to more areas."
+      "body": "SuperB began in the tutoring classroom. We work closely with Superb Education, stepping into frontline teaching — and having gone through Taiwan's exam system ourselves, we now teach other students too. We saw that many students do want to learn, but traditional practice lacks instant interaction and feedback, making it hard to keep a rhythm or see where they're really stuck. So our NTU student team joined forces with Superb Education's teachers, guided by NTU professors, to build DOGTOR. Along the way we learned to start from real users and improve from feedback, and we now bring that approach to more areas."
     },
     "mission": {
       "eyebrow": "MISSION",
@@ -401,9 +406,9 @@
       "photoAlt": "Photo of {name}",
       "links": "Links for {name}",
       "advisorsBody": "Several National Taiwan University professors advise DOGTOR on AI, software, human–computer interaction and learning interaction. Individual names and titles will be published once consent is confirmed.",
-      "partnersBody": "We have partnered with the tutoring school Superb Education since 2023. Its teachers took part in designing DOGTOR, bringing years of frontline exam-prep experience into every feature.",
+      "partnersBody": "We work closely with the tutoring school Superb Education. Its teachers took part in designing DOGTOR, bringing years of frontline exam-prep experience into every feature.",
       "advisorsLabel": "NTU faculty advisors",
-      "partnersLabel": "Superb Education (partner since 2023)"
+      "partnersLabel": "Superb Education (tutoring partner)"
     },
     "capabilities": {
       "eyebrow": "CAPABILITIES",
@@ -443,7 +448,7 @@
       "product": "Flagship product",
       "productValue": "DOGTOR (AI learning app for secondary students, iOS / Android)",
       "partner": "Partners",
-      "partnerValue": "Superb Education (since 2023); NTU faculty advisors",
+      "partnerValue": "Superb Education; NTU faculty advisors",
       "focus": "Focus",
       "focusValue": "Education technology, AI applications, mobile and web products, HCI",
       "email": "Email"

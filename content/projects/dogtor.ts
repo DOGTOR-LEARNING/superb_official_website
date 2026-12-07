@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 /**
  * DOGTOR 公司層級資料。
  * 素材與數據來源：DOGTOR 官網（landing_page）、團隊作品集（pierre-portfolio）、App Store 公開資料。
- * 2026-10-26 雙榜第一名與 16,000+ 註冊使用者由團隊提供並確認。
+ * 2026-10-26 雙榜第一名由團隊提供並確認；25,000+ 學生使用者由團隊於 2026-12-07 提供。
  */
 export const dogtor = {
   slug: "dogtor",
@@ -94,9 +94,9 @@ export const dogtor = {
   } satisfies ProjectVideo,
   metrics: [
     {
-      value: "16,000+",
-      label: { "zh-TW": "累積註冊使用者", en: "registered users" },
-      asOf: "2026-10-26",
+      value: "25,000+",
+      label: { "zh-TW": "學生使用者", en: "students" },
+      asOf: "2026-12-07",
       verified: true,
     },
     {
@@ -106,21 +106,15 @@ export const dogtor = {
       verified: true,
     },
     {
-      value: "2,600",
-      label: { "zh-TW": "上線首月月活躍使用者（MAU）", en: "monthly active users in the first month" },
-      period: { "zh-TW": "2026 年 3 月", en: "March 2026" },
+      value: "4.7 ★",
+      label: { "zh-TW": "App Store 評分（637 則評分）", en: "App Store rating (637 ratings)" },
+      asOf: "2026-12-07",
       verified: true,
     },
     {
       value: "4.8 ★",
-      label: { "zh-TW": "App Store 評分（257 則評分）", en: "App Store rating (257 ratings)" },
-      asOf: "2026-10-21",
-      verified: true,
-    },
-    {
-      value: "5.0 ★",
-      label: { "zh-TW": "Google Play 評分（63 則評分）", en: "Google Play rating (63 ratings)" },
-      asOf: "2026-10-16",
+      label: { "zh-TW": "Google Play 評分（258 則評論）", en: "Google Play rating (258 reviews)" },
+      asOf: "2026-12-07",
       verified: true,
     },
   ] as Metric[],

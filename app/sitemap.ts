@@ -6,9 +6,9 @@ import { localizedPath } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 
 /** 內容最後更新日期：更新頁面內容時請一併調整 */
-const SITE_UPDATED = "2026-10-27";
+const SITE_UPDATED = "2026-12-07";
 
-const staticPaths = ["/", "/work", "/solutions", "/products/dogtor", "/about", "/insights", "/contact", "/privacy"];
+const staticPaths = ["/", "/work", "/solutions", "/products/dogtor", "/products/education-platform", "/services", "/about", "/insights", "/contact", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; updated: string }[] = [
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(localizedPath(locale, path)),
       lastModified: new Date(`${updated}T00:00:00+08:00`),
       changeFrequency: path === "/" ? ("weekly" as const) : ("monthly" as const),
-      priority: path === "/" ? 1 : path === "/products/dogtor" || path === "/work" ? 0.8 : 0.6,
+      priority: path === "/" ? 1 : path.startsWith("/products/") || path === "/services" ? 0.9 : path === "/work" ? 0.8 : 0.6,
       alternates: {
         languages: Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(localizedPath(l, path))])),
       },

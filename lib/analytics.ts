@@ -4,6 +4,7 @@
  */
 export type AnalyticsEvent =
   | "dogtor_cta_click"
+  | "consult_cta_click"
   | "selected_work_click"
   | "contact_submit_success"
   | "language_switch";

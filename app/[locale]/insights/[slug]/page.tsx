@@ -15,7 +15,6 @@ import { Container, Section } from "@/components/layout/Container";
 import { ArticleCard } from "@/components/ui/ArticleCard";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { PendingBadge } from "@/components/ui/PendingBadge";
 
 export function generateStaticParams() {
   return insights.map((i) => ({ slug: i.slug }));
@@ -91,7 +90,6 @@ export default async function InsightPage({ params }: PageProps<"/[locale]/insig
                     {t("inProgress")}
                   </span>
                 ) : null}
-                <PendingBadge show={insight.draft} notes={["草稿：上線前需經內容審核"]} />
               </div>
               <h1 className="text-h2 mt-5 md:text-[2.75rem]" lang={title.isFallback ? title.locale : undefined}>
                 {title.value}

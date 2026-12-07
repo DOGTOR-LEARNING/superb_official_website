@@ -61,14 +61,13 @@ export function SiteHeader({ dogtorUrl }: { dogtorUrl: string }) {
         <div className="flex items-center gap-3">
           <LanguageSwitcher className="hidden nav:flex" />
           <SmartLink
-            href={dogtorUrl}
-            external
-            event="dogtor_cta_click"
+            href="/contact"
+            event="consult_cta_click"
             eventProps={{ placement: "header" }}
             className={buttonClasses("primary", "hidden min-h-11 px-4 lg:inline-flex")}
           >
-            <span>{tc("exploreDogtor")}</span>
-            <ButtonArrow external />
+            <span>{tc("bookConsult")}</span>
+            <ButtonArrow />
           </SmartLink>
 
           <button

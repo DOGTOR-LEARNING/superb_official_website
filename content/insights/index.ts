@@ -17,6 +17,8 @@ export interface Insight {
   researchInProgress?: boolean;
   /** 草稿：上線前需經內容審核 */
   draft?: boolean;
+  /** 置頂：觀點列表一律排在最前面 */
+  pinned?: boolean;
   /** 封面圖 */
   cover?: { src: string; width: number; height: number; alt: Localized<string> };
 }
@@ -26,6 +28,7 @@ const teamAuthor = { "zh-TW": "SuperB 團隊", en: "The SuperB Team" };
 export const insights: Insight[] = [
   {
     slug: "podcast-chuangye-xinshengdai",
+    pinned: true,
     category: "company",
     date: "2026-08-05",
     author: teamAuthor,
@@ -49,7 +52,6 @@ export const insights: Insight[] = [
     category: "education",
     date: "2026-10-21",
     author: teamAuthor,
-    draft: true,
     title: {
       "zh-TW": "為什麼我們選擇從教育科技開始？",
       en: "Why we chose to start with education technology",
@@ -64,7 +66,6 @@ export const insights: Insight[] = [
     category: "product",
     date: "2026-10-21",
     author: teamAuthor,
-    draft: true,
     title: {
       "zh-TW": "從 DOGTOR 看個人化學習產品的設計思考",
       en: "Designing for personalized learning: notes from DOGTOR",
@@ -79,7 +80,6 @@ export const insights: Insight[] = [
     category: "ai",
     date: "2026-10-21",
     author: teamAuthor,
-    draft: true,
     title: {
       "zh-TW": "AI 不只是回答問題：如何讓技術真正幫助學習？",
       en: "AI is more than answers: making technology genuinely help learning",
@@ -120,5 +120,5 @@ export function pickLocalized<T>(value: Partial<Localized<T>>, locale: Locale) {
 }
 
 export function sortedInsights() {
-  return [...insights].sort((a, b) => b.date.localeCompare(a.date));
+  return [...insights].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.date.localeCompare(a.date));
 }

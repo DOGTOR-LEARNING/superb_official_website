@@ -137,6 +137,16 @@ export function MobileMenu({
                   <span className="text-caption font-medium text-muted">{t("language")}</span>
                   <LanguageSwitcher size="lg" onSwitch={onClose} />
                 </div>
+                <Link
+                  href="/contact"
+                  onClick={() => {
+                    track("consult_cta_click", { placement: "mobile_menu" });
+                    onClose();
+                  }}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-brand px-5 font-semibold text-white hover:bg-brand-hover"
+                >
+                  {tc("bookConsult")}
+                </Link>
                 <a
                   href={dogtorUrl}
                   target="_blank"
@@ -145,7 +155,7 @@ export function MobileMenu({
                     track("dogtor_cta_click", { placement: "mobile_menu" });
                     onClose();
                   }}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-brand px-5 font-semibold text-white hover:bg-brand-hover"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] border border-line bg-surface px-5 font-semibold text-navy hover:bg-soft-blue"
                 >
                   {tc("exploreDogtor")}
                   <ArrowUpRight aria-hidden className="size-[1.125rem]" />

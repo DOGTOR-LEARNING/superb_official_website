@@ -8,10 +8,7 @@ export const superbot: Project = {
   year: "2024",
   relationshipType: "team-member-project",
   companyOwnership: "unconfirmed",
-  publicationApproval: {
-    status: "pending",
-    notes: ["確認作品權利歸屬（為合作夥伴精湛教育開發）", "確認是否仍在使用中"],
-  },
+  publicationApproval: { status: "approved" },
   homeOrder: 1,
   images: {
     cover: projectImage("/projects/superbot/cover.webp", 1600, 900, {

@@ -5,7 +5,6 @@ import type { TeamMember } from "@/content/team";
 import type { Locale } from "@/i18n/routing";
 import { cardBase } from "./Cards";
 import { cn } from "@/lib/cn";
-import { PendingBadge } from "./PendingBadge";
 
 function initials(name: string) {
   return name
@@ -35,7 +34,6 @@ export async function TeamCard({ member, locale }: { member: TeamMember; locale:
       <h3 className="text-[1.1875rem] font-semibold leading-snug">
         {member.name}
         {member.nameZh ? <span className="ml-2 font-medium text-muted">{member.nameZh}</span> : null}{" "}
-        <PendingBadge show={!member.bio} notes={["專業領域與個人介紹待提供"]} />
       </h3>
       <p className="mt-0.5 font-medium text-brand">{member.role[locale]}</p>
       {member.expertise ? <p className="text-caption mt-2 text-muted">{member.expertise[locale]}</p> : null}

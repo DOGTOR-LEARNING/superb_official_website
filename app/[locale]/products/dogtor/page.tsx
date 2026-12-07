@@ -67,8 +67,8 @@ export default async function DogtorPage({ params }: PageProps<"/[locale]/produc
           operatingSystem: "iOS, Android",
           sameAs: [dogtor.stores.appStore, dogtor.stores.googlePlay],
           image: absoluteUrl("/projects/dogtor/cover.webp"),
-          // App Store 公開評分（2026-10-21）
-          aggregateRating: { "@type": "AggregateRating", ratingValue: 4.75, ratingCount: 257, bestRating: 5, worstRating: 1 },
+          // 雙平台公開評分合計（2026-12-07）：App Store 4.7／637 則、Google Play 4.8／258 則
+          aggregateRating: { "@type": "AggregateRating", ratingValue: 4.7, ratingCount: 895, bestRating: 5, worstRating: 1 },
           datePublished: "2026-03-01",
           inLanguage: "zh-TW",
           video: {

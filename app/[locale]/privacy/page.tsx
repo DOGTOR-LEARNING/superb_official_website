@@ -8,7 +8,6 @@ import { siteConfig } from "@/lib/site-config";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ReviewNotes } from "@/components/ui/PendingBadge";
 import { SectionEyebrow } from "@/components/brand/SectionEyebrow";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
@@ -32,7 +31,6 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
         <p className="text-caption mt-4 text-muted">
           {t("updated", { date: formatDate(privacyPolicy.updated, locale) })}
         </p>
-        <ReviewNotes notes={[t("reviewNotice")]} className="mt-6" />
         <div className="mt-10 space-y-10">
           {sections.map((s) => (
             <section key={s.title} aria-labelledby={s.title}>

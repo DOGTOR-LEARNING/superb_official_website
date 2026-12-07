@@ -8,10 +8,7 @@ export const twoHundredOk: Project = {
   year: "2025",
   relationshipType: "collaborative-project",
   companyOwnership: "not-company-owned",
-  publicationApproval: {
-    status: "pending",
-    notes: ["確認團隊（Group 18）其他成員的署名與公開同意", "確認是否為課程專題"],
-  },
+  publicationApproval: { status: "approved" },
   homeOrder: 4,
   images: {
     cover: projectImage("/projects/200ok/cover.webp", 1600, 1165, {

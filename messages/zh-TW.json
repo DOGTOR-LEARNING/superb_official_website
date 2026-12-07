@@ -12,12 +12,13 @@
     "placeholderImage": "圖片待替換",
     "loading": "載入中…",
     "draft": "草稿",
-    "playVideo": "播放影片"
+    "playVideo": "播放影片",
+    "bookConsult": "預約免費諮詢"
   },
   "Nav": {
     "primary": "主要導覽",
     "home": "首頁",
-    "work": "產品與合作",
+    "work": "案例",
     "about": "關於我們",
     "insights": "觀點與研究",
     "contact": "聯絡我們",
@@ -28,10 +29,14 @@
     "switchTo": "切換為英文",
     "currentLanguage": "目前語言：繁體中文",
     "logoLabel": "SuperB 首頁",
-    "solutions": "教育解決方案"
+    "solutions": "教育解決方案",
+    "products": "產品",
+    "platform": "精湛教育平台",
+    "dogtor": "DOGTOR 逗課",
+    "services": "服務"
   },
   "Footer": {
-    "tagline": "讓科技不只解決問題，更創造改變。",
+    "tagline": "教育與補教的 AI 夥伴：DOGTOR 逗課、精湛教育平台與客製化開發。",
     "explore": "探索",
     "company": "公司資訊",
     "connect": "聯繫",
@@ -48,19 +53,19 @@
   "Meta": {
     "siteName": "SuperB 超棒軟體科技",
     "titleTemplate": "%s｜SuperB 超棒軟體科技",
-    "defaultTitle": "SuperB 超棒軟體科技｜以教育為起點的科技公司",
-    "defaultDescription": "超棒軟體科技（SuperB）以教育科技為核心，結合人工智慧、軟體工程與以人為本的設計，打造真正能融入生活、帶來正向影響的數位產品。旗艦產品為 DOGTOR 逗課。",
+    "defaultTitle": "SuperB 超棒軟體科技｜補習班 AI 招生系統、DOGTOR 逗課與教育軟體開發",
+    "defaultDescription": "超棒軟體科技是台灣的教育科技公司，已完成 CSA STAR 資安評估：DOGTOR 逗課 AI 學習 App 教育類雙榜第一、超過 25,000 名學生使用；精湛教育平台讓補習班用 LINE 官方帳號做 AI 客服、招生 CRM 與教務管理。另提供教育軟體客製開發、企業 AI 導入與補習班招生廣告投放。",
     "work": {
       "title": "產品與合作",
       "description": "探索 SuperB 的現有產品與合作應用：從 AI 學習 App DOGTOR 逗課，到教學行政、數位平台與跨領域產品。"
     },
     "dogtor": {
       "title": "DOGTOR 逗課｜產品故事",
-      "description": "DOGTOR 逗課是 SuperB 打造的 AI 學習 App，幫助國高中生找到真正需要加強的觀念。2026 年 10 月 26 日登上 App Store 與 Google Play 教育類雙榜第一名，累積註冊使用者突破 16,000 人。"
+      "description": "DOGTOR 逗課是 SuperB 打造的 AI 學習 App，幫助國高中生找到真正需要加強的觀念。2026 年 10 月 26 日登上 App Store 與 Google Play 教育類雙榜第一名，已有超過 25,000 名學生使用。"
     },
     "about": {
       "title": "關於我們",
-      "description": "認識超棒軟體科技（SuperB）：以教育為起點、以人為核心的科技公司。2023 年起與精湛教育合作，打造 AI 學習 App DOGTOR 逗課，了解我們的故事、團隊、原則與能力。"
+      "description": "認識超棒軟體科技（SuperB）：以教育為起點、以人為核心的科技公司。與補習班深度合作，打造 AI 學習 App DOGTOR 逗課與補習班 LINE 招生與教務平台「精湛教育平台」，了解我們的故事、團隊、原則與能力。"
     },
     "insights": {
       "title": "觀點與研究",
@@ -77,15 +82,15 @@
     "notFound": {
       "title": "找不到頁面"
     },
-    "keywords": "超棒軟體科技,超棒軟體,SuperB,SuperB Software,教育科技,EdTech,AI 學習,DOGTOR,逗課,國高中學習 App,人機互動,精湛教育"
+    "keywords": "補習班系統,補習班招生,補習班 LINE 官方帳號,補習班 AI 客服,補教管理系統,補習班 CRM,補習班廣告投放,企業 AI 導入,教育軟體開發,DOGTOR,逗課,精湛教育平台,超棒軟體科技,SuperB,CSA STAR"
   },
   "Home": {
     "hero": {
-      "eyebrow": "HUMAN-CENTERED TECHNOLOGY",
-      "title": "讓科技不只解決問題，<br></br>更<hl>創造改變</hl>。",
-      "supporting": "我們以教育為起點，結合人工智慧、設計與軟體工程，打造真正讓生活變得更好的數位產品。",
-      "primaryCta": "探索我們的產品",
-      "secondaryCta": "看看我們能幫你做什麼",
+      "eyebrow": "補習班・學校・教育品牌",
+      "title": "教育與補教的<br></br><hl>AI 成長夥伴</hl>。",
+      "supporting": "我們打造了超過 25,000 名學生在用、教育類雙榜第一的 DOGTOR 逗課，以及補習班 LINE 招生與教務平台「精湛教育平台」，並已完成 CSA STAR 資安評估。現在，也能為你的機構量身打造。",
+      "primaryCta": "預約免費諮詢",
+      "secondaryCta": "看兩大旗艦產品",
       "visualLabel": "SuperB 品牌成長動畫：藍色樹幹由下向上生長，黃色書頁從中央向兩側展開，融合樹枝與書本的意象"
     },
     "dogtor": {
@@ -169,7 +174,7 @@
   },
   "Story": {
     "observe": {
-      "label": "2023",
+      "label": "起點",
       "title": "與精湛教育合作",
       "body": "我們開始與補教機構精湛教育合作，走進第一線教學現場，看見學生投入大量時間複習，卻不一定知道自己卡在哪裡。"
     },
@@ -181,7 +186,7 @@
     "dogtor": {
       "label": "2026.03",
       "title": "DOGTOR 逗課上架",
-      "body": "由台大學生與精湛教育的補習班老師聯手開發、多位台大教授擔任顧問的 DOGTOR 正式上架，首月登上 App Store 教育類第 4 名。"
+      "body": "由台大學生與精湛教育的補習班老師聯手開發、多位台大教授擔任顧問的 DOGTOR 正式上架。"
     },
     "explore": {
       "label": "2026.10.26",
@@ -361,7 +366,7 @@
     "story": {
       "eyebrow": "OUR STORY",
       "title": "從一個教育現場的觀察開始。",
-      "body": "SuperB 的起點是補教現場。2023 年起，我們與精湛教育合作，走進第一線的教學現場；我們自己也是一路從台灣升學制度走過來的學生，如今身兼其他孩子的老師。我們看見許多學生不是不想學，而是傳統練習缺少即時互動與回饋，很難維持學習節奏，也不知道自己真正卡在哪裡。於是台大學生團隊與精湛教育的補習班老師聯手，在多位台大教授的指導下打造了 DOGTOR 逗課。在這個過程中，我們學會從真實使用者出發、從回饋中修正，並把同樣的方法帶到更多領域。"
+      "body": "SuperB 的起點是補教現場。我們長期與補教機構精湛教育合作，走進第一線的教學現場；我們自己也是一路從台灣升學制度走過來的學生，如今身兼其他孩子的老師。我們看見許多學生不是不想學，而是傳統練習缺少即時互動與回饋，很難維持學習節奏，也不知道自己真正卡在哪裡。於是台大學生團隊與精湛教育的補習班老師聯手，在多位台大教授的指導下打造了 DOGTOR 逗課。在這個過程中，我們學會從真實使用者出發、從回饋中修正，並把同樣的方法帶到更多領域。"
     },
     "mission": {
       "eyebrow": "MISSION",
@@ -401,9 +406,9 @@
       "photoAlt": "{name} 的照片",
       "links": "{name} 的個人連結",
       "advisorsBody": "DOGTOR 由多位國立臺灣大學教授擔任顧問，在 AI、軟體、人機互動（HCI）與學習互動等方面提供專業指導。個別顧問的姓名與職稱將於取得同意後公開。",
-      "partnersBody": "我們自 2023 年起與補教機構精湛教育合作。精湛教育的補習班老師參與 DOGTOR 的產品設計，將多年備考輔導的第一線經驗帶進每一個功能。",
+      "partnersBody": "我們長期與補教機構精湛教育合作。精湛教育的補習班老師參與 DOGTOR 的產品設計，將多年備考輔導的第一線經驗帶進每一個功能。",
       "advisorsLabel": "台大教授顧問群",
-      "partnersLabel": "精湛教育（2023 年起合作）"
+      "partnersLabel": "精湛教育（補教合作夥伴）"
     },
     "capabilities": {
       "eyebrow": "CAPABILITIES",
@@ -443,7 +448,7 @@
       "product": "核心產品",
       "productValue": "DOGTOR 逗課（國高中生 AI 學習 App，iOS／Android）",
       "partner": "合作夥伴",
-      "partnerValue": "精湛教育（2023 年起）、國立臺灣大學教授顧問群",
+      "partnerValue": "精湛教育、國立臺灣大學教授顧問群",
       "focus": "專業領域",
       "focusValue": "教育科技、AI 應用、行動與 Web 產品開發、人機互動",
       "email": "聯絡信箱"

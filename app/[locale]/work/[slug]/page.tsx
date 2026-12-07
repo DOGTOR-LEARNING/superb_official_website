@@ -18,7 +18,6 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ImageFrame, PhoneFrame } from "@/components/ui/ImageFrame";
 import { RelationshipBadge, StatusBadge } from "@/components/ui/StatusBadge";
-import { ReviewNotes } from "@/components/ui/PendingBadge";
 import { TextLink } from "@/components/ui/TextLink";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
 import { FinalCta } from "@/components/sections/home/FinalCta";
@@ -140,8 +139,6 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
               {t("prototypeNotice", { status: ts(project.status) })}
             </p>
           ) : null}
-          <ReviewNotes notes={project.publicationApproval.notes} className="mt-6" />
-
           <div className="edge mt-10 overflow-hidden rounded-[var(--radius-feature)]">
             <ImageFrame image={project.images.cover} locale={locale} priority sizes="(min-width: 1280px) 1104px, 100vw" />
           </div>

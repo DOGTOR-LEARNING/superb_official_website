@@ -1,14 +1,15 @@
 export const navItems = [
-  { key: "home", href: "/" },
+  { key: "platform", href: "/products/education-platform" },
+  { key: "dogtor", href: "/products/dogtor" },
+  { key: "services", href: "/services" },
   { key: "work", href: "/work" },
-  { key: "solutions", href: "/solutions" },
-  { key: "about", href: "/about" },
   { key: "insights", href: "/insights" },
+  { key: "about", href: "/about" },
   { key: "contact", href: "/contact" },
 ] as const;
 
 export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/work") return pathname.startsWith("/work") || pathname.startsWith("/products");
+  if (href === "/services") return pathname.startsWith("/services") || pathname.startsWith("/solutions");
   return pathname === href || pathname.startsWith(`${href}/`);
 }

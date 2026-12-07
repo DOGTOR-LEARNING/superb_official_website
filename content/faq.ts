@@ -13,8 +13,8 @@ export const faq: { id: string; q: Localized<string>; a: Localized<string> }[] =
     },
     a: {
       "zh-TW":
-        "超棒軟體科技有限公司（SuperB Software Technology Co., Ltd.）是位於臺北的教育科技公司，結合人工智慧、軟體工程與以人為本的設計打造數位產品。旗艦產品是專為台灣國高中生打造的 AI 學習 App「DOGTOR 逗課」。",
-      en: "SuperB Software Technology Co., Ltd. (超棒軟體科技有限公司) is an education technology company based in Taipei, Taiwan. It combines AI, software engineering and human-centered design to build digital products. Its flagship product is DOGTOR, an AI learning app for secondary school students in Taiwan.",
+        "超棒軟體科技有限公司（SuperB Software Technology Co., Ltd.）是位於臺北的教育科技公司，專注教育與補教產業。兩大旗艦產品為 AI 學習 App「DOGTOR 逗課」（教育類雙榜第一、超過 25,000 名學生使用）與補習班 LINE 招生與教務平台「精湛教育平台」，已完成 CSA STAR 資安評估，並提供教育軟體客製開發、企業 AI 導入與補習班招生廣告投放。",
+      en: "SuperB Software Technology Co., Ltd. (超棒軟體科技有限公司) is an education technology company based in Taipei, Taiwan. It focuses on education and tutoring. Its two flagship products are DOGTOR, an AI learning app (#1 in Education, 25,000+ students), and 精湛教育平台 (Superb Education Platform), a LINE enrollment and admin platform for tutoring schools. SuperB has completed the CSA STAR security assessment and also offers custom education software, enterprise AI adoption and tutoring school ad campaigns.",
     },
   },
   {
@@ -22,8 +22,8 @@ export const faq: { id: string; q: Localized<string>; a: Localized<string> }[] =
     q: { "zh-TW": "DOGTOR 逗課是什麼？", en: "What is DOGTOR?" },
     a: {
       "zh-TW":
-        "DOGTOR 逗課是專為台灣國高中生打造的 AI 學習 App，結合知識點練習、弱點診斷、AI 解題、遊戲化互動與家長學習報告。2026 年 3 月上架，於 2026 年 10 月 26 日登上 App Store 與 Google Play 教育類雙榜第一名，累積註冊使用者突破 16,000 人。iOS 與 Android 皆可下載。",
-      en: "DOGTOR is an AI learning app for junior and senior high school students in Taiwan. It combines concept-based practice, weakness diagnosis, AI problem-solving, game-like interaction and learning reports for parents. It launched in March 2026. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users. It is available on iOS and Android.",
+        "DOGTOR 逗課是專為台灣國高中生打造的 AI 學習 App，結合知識點練習、弱點診斷、AI 解題、遊戲化互動與家長學習報告。2026 年 3 月上架，於 2026 年 10 月 26 日登上 App Store 與 Google Play 教育類雙榜第一名，已有超過 25,000 名學生使用。iOS 與 Android 皆可下載。",
+      en: "DOGTOR is an AI learning app for junior and senior high school students in Taiwan. It combines concept-based practice, weakness diagnosis, AI problem-solving, game-like interaction and learning reports for parents. It launched in March 2026. On October 26, 2026, it reached #1 in Education on both the App Store and Google Play, and more than 25,000 students use it. It is available on iOS and Android.",
     },
   },
   {
@@ -40,8 +40,8 @@ export const faq: { id: string; q: Localized<string>; a: Localized<string> }[] =
     q: { "zh-TW": "SuperB 與精湛教育是什麼關係？", en: "How is SuperB related to Superb Education?" },
     a: {
       "zh-TW":
-        "我們自 2023 年起與補教機構精湛教育合作。精湛教育的補習班老師參與 DOGTOR 的產品設計，我們也曾為精湛教育打造 LINE 行政助手 SuperBot。",
-      en: "We have partnered with the tutoring school Superb Education (精湛教育) since 2023. Its teachers took part in designing DOGTOR, and we built SuperBot, a LINE admin assistant, for Superb Education.",
+        "我們長期與補教機構精湛教育合作。精湛教育的補習班老師參與 DOGTOR 的產品設計，我們也曾為精湛教育打造 LINE 行政助手 SuperBot。",
+      en: "We work closely with the tutoring school Superb Education (精湛教育). Its teachers took part in designing DOGTOR, and we built SuperBot, a LINE admin assistant, for Superb Education.",
     },
   },
   {

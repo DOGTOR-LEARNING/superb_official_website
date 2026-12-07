@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import { team } from "@/content/team";
+import { recognitions, services } from "@/content/b2b";
 import { absoluteUrl, siteConfig } from "./site-config";
 
 const ogLocale: Record<Locale, string> = { "zh-TW": "zh_TW", en: "en_US" };
@@ -59,8 +60,8 @@ export function buildMetadata({
 /** 實體描述：讓搜尋引擎與 AI 一致地理解「SuperB 是誰」（GEO） */
 export const organizationDescription: Record<Locale, string> = {
   "zh-TW":
-    "超棒軟體科技有限公司（SuperB Software Technology Co., Ltd.）是位於臺北的教育科技公司，結合人工智慧、軟體工程與以人為本的設計打造數位產品，旗艦產品為國高中生 AI 學習 App「DOGTOR 逗課」。",
-  en: "SuperB Software Technology Co., Ltd. (超棒軟體科技有限公司) is an education technology company in Taipei, Taiwan, building digital products with AI, software engineering and human-centered design. Its flagship product is DOGTOR, an AI learning app for secondary school students.",
+    "超棒軟體科技有限公司（SuperB Software Technology Co., Ltd.）是位於臺北、專注教育與補教產業的 AI 科技公司。兩大旗艦產品為國高中生 AI 學習 App「DOGTOR 逗課」（App Store 與 Google Play 教育類雙榜第一、超過 25,000 名學生使用），以及補習班 LINE 招生與教務平台「精湛教育平台」；已完成 CSA STAR 資安評估，並提供教育軟體客製開發、企業 AI 導入與補習班招生廣告投放。",
+  en: "SuperB Software Technology Co., Ltd. (超棒軟體科技有限公司) is a Taipei-based AI company focused on education and tutoring. Its two flagship products are DOGTOR, an AI learning app for secondary school students (#1 in Education on the App Store and Google Play, 25,000+ students), and 精湛教育平台 (Superb Education Platform), a LINE enrollment and admin platform for tutoring schools. It has completed the CSA STAR security assessment and also offers custom education software, enterprise AI adoption and tutoring school ad campaigns.",
 };
 
 export function organizationJsonLd(locale: Locale) {
@@ -99,18 +100,42 @@ export function organizationJsonLd(locale: Locale) {
       "Learning analytics",
       "Human-computer interaction",
       "Mobile app development",
+      "Tutoring school management software",
+      "AI customer service on LINE",
+      "Enterprise AI adoption",
       "教育科技",
       "AI 學習",
+      "補習班管理系統",
+      "補習班招生",
+      "補習班 LINE 官方帳號",
+      "企業 AI 導入",
       "人機互動",
     ],
-    brand: { "@type": "Brand", name: "DOGTOR 逗課", url: siteConfig.dogtorUrl.value },
+    brand: [
+      { "@type": "Brand", name: "DOGTOR 逗課", url: siteConfig.dogtorUrl.value },
+      { "@type": "Brand", name: "精湛教育平台", url: absoluteUrl(localizedPath(locale, "/products/education-platform")) },
+    ],
+    makesOffer: services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.title[locale],
+        description: s.summary[locale],
+        url: absoluteUrl(localizedPath(locale, s.href)),
+      },
+    })),
     founder: team.map((m) => ({ "@id": absoluteUrl(`/#person-${m.slug}`) })),
     member: [
       {
         "@type": "Organization",
         name: "精湛教育 Superb Education",
-        description: locale === "en" ? "Tutoring school partner since 2023" : "2023 年起合作的補教機構",
+        description: locale === "en" ? "Tutoring school partner" : "合作補教機構",
       },
+    ],
+    award: recognitions.filter((r) => r.key !== "podcast").map((r) => `${r.title[locale]}（${r.org[locale]}${r.year ? `，${r.year}` : ""}）`),
+    hasCertification: [
+      { "@type": "Certification", name: "CSA STAR CAIQ Level 1 (Self-Assessment)", issuedBy: { "@type": "Organization", name: "Cloud Security Alliance", url: "https://cloudsecurityalliance.org" } },
+      { "@type": "Certification", name: "CSA STAR AICM Level 1 (Self-Assessment)", issuedBy: { "@type": "Organization", name: "Cloud Security Alliance", url: "https://cloudsecurityalliance.org" } },
     ],
     sameAs: siteConfig.socialLinks.map((s) => s.href),
   };

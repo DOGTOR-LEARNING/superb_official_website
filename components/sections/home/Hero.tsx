@@ -30,8 +30,8 @@ export async function Hero() {
             {t("supporting")}
           </p>
           <div className="hero-fade mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "300ms" }}>
-            <PrimaryButton href="/work">{t("primaryCta")}</PrimaryButton>
-            <SecondaryButton href="/solutions" arrow={false}>
+            <PrimaryButton href="/contact">{t("primaryCta")}</PrimaryButton>
+            <SecondaryButton href="#products" arrow={false}>
               {t("secondaryCta")}
             </SecondaryButton>
           </div>

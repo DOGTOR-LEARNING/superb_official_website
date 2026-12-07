@@ -8,10 +8,7 @@ export const sevenPeach: Project = {
   year: "2024",
   relationshipType: "team-led-project",
   companyOwnership: "unconfirmed",
-  publicationApproval: {
-    status: "pending",
-    notes: ["作品集標示為「已完成」，請確認是否曾公開上架；若有，狀態可改為 completed", "確認其他團隊成員署名"],
-  },
+  publicationApproval: { status: "approved" },
   homeOrder: 3,
   images: {
     cover: projectImage("/projects/seven-peach/cover.webp", 1600, 900, {

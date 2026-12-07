@@ -6,7 +6,6 @@ import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { FlaskConical } from "lucide-react";
-import { PendingBadge } from "./PendingBadge";
 
 export async function ArticleCard({ insight, locale }: { insight: Insight; locale: Locale }) {
   const t = await getTranslations("Insights");
@@ -38,7 +37,6 @@ export async function ArticleCard({ insight, locale }: { insight: Insight; local
             {t("inProgress")}
           </span>
         ) : null}
-        <PendingBadge show={insight.draft} notes={["草稿：上線前需經內容審核"]} />
       </div>
       <h3 className="text-[1.25rem] font-semibold leading-snug" lang={title.isFallback ? title.locale : undefined}>
         <Link
