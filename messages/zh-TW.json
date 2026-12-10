@@ -190,8 +190,8 @@
     },
     "explore": {
       "label": "2026.10.26",
-      "title": "教育類雙榜第一名，突破 16,000 位使用者",
-      "body": "DOGTOR 登上 App Store 與 Google Play 教育類雙榜第一名，累積註冊使用者突破 16,000 人。我們持續與教育現場合作，探索 AI 如何更好地支持學習與理解。"
+      "title": "教育類雙榜第一名",
+      "body": "DOGTOR 登上 App Store 與 Google Play 教育類雙榜第一名。截至 2026 年 12 月，已有超過 25,000 名學生使用。我們持續與教育現場合作，探索 AI 如何更好地支持學習與理解。"
     }
   },
   "Work": {
@@ -574,14 +574,14 @@
     "eyebrow": "EDUCATION SOLUTIONS",
     "title": "讓教學更專注，",
     "highlight": "讓日常更省心。",
-    "description": "為補習班、教育機構與教學團隊打造合適的數位工具。從 AI 家長聯絡、智慧批改到排課收費，把重複的事交給系統，把時間留給學生。",
-    "metaTitle": "補習班 AI 系統與教育軟體客製開發｜教育解決方案",
-    "metaDescription": "SuperB 為補習班與教育機構規劃客製軟體：AI 家長成績與作業通知、智慧批改、AI 出題題庫、作業發派 App、學生出缺席通知、排課、學費收繳與招生 CRM。從需求討論到系統開發與串接。",
+    "description": "招生、點名請假、家長聯絡與學習報告，可以直接導入現成的「精湛教育平台」；AI 批改、出題、排課與收費等其他需求，再依你的流程客製開發。",
+    "metaTitle": "補習班管理系統與教育軟體開發｜精湛教育平台與客製解決方案",
+    "metaDescription": "補習班招生 CRM、試聽預約、到班點名、LINE 請假、公告聯絡簿與 AI 學習報告，可直接導入 SuperB 現成的精湛教育平台；AI 批改、AI 出題題庫、作業 App、排課與學費帳務則依需求客製開發。",
     "primaryCta": "聊聊你的需求",
     "secondaryCta": "探索應用方向",
     "catalogEyebrow": "BUILT AROUND YOUR EVERYDAY",
     "catalogTitle": "你每天遇到的事，都可以有更好的做法。",
-    "catalogBody": "從一個最想改善的流程開始，也能逐步串接成完整系統。以下是可依需求規劃與客製開發的產品方向。",
+    "catalogBody": "標示「精湛教育平台」的項目今天就能導入使用；標示「部分提供」的項目，平台已涵蓋其中一部分，其餘可再客製；其他則是可依需求規劃的開發方向。",
     "all": "全部應用",
     "categories": {
       "communication": "親師溝通",
@@ -589,10 +589,9 @@
       "operations": "補教營運"
     },
     "filterLabel": "依需求篩選教育解決方案",
-    "count": "{count} 種應用方向",
-    "empty": "目前沒有符合的應用方向。",
+    "count": "{count} 種應用",
+    "empty": "目前沒有符合的應用。",
     "cardCta": "討論這個需求",
-    "customLabel": "可客製開發",
     "processEyebrow": "FROM YOUR WORKFLOW TO YOUR TOOL",
     "processTitle": "從你熟悉的流程，開始做對的工具。",
     "steps": {
@@ -614,7 +613,7 @@
     "faq": {
       "ready": {
         "q": "這些工具都可以直接購買使用嗎？",
-        "a": "這一頁整理的是可洽談的客製開發方向，功能會依你的教學情境、資料與串接需求規劃。想先認識現有產品，可以到「產品與合作」查看 DOGTOR 等應用。"
+        "a": "標示「精湛教育平台・現成可用」的項目可以直接導入：精湛教育平台是 SuperB 已推出的補習班 LINE 招生與教務平台，依分校數與開通模組計費，並協助從舊系統轉移資料。標示「部分提供」的項目，平台已涵蓋其中一部分；標示「可客製開發」的項目，則依你的教學情境、資料與串接需求規劃開發。"
       },
       "integrate": {
         "q": "可以串接既有的 LINE、試算表或補習班系統嗎？",
@@ -634,6 +633,23 @@
     "previewCta": "探索教育解決方案",
     "existingTitle": "想先看看我們已經做了什麼？",
     "existingBody": "認識 DOGTOR 與其他產品，看看我們如何把需求做成實際應用。",
-    "existingCta": "認識產品與合作"
+    "existingCta": "認識產品與合作",
+    "platformCardCta": "看精湛教育平台的模組",
+    "badges": {
+      "included": "精湛教育平台・現成可用",
+      "partial": "精湛教育平台・部分提供",
+      "custom": "可客製開發"
+    },
+    "modulesLabel": "對應模組：",
+    "platformEyebrow": "現成產品・已可導入",
+    "platformTitle": "招生與教務，不必從零開發",
+    "platformBody": "精湛教育平台是 SuperB 已推出的補習班 LINE 招生與教務平台：AI 家長客服、招生 CRM、到班點名、LINE 請假、補課、公告聯絡簿、AI 月學習報告與續班提醒，依分校數與開通模組計費。",
+    "platformCta": "認識精湛教育平台",
+    "legendLabel": "標示說明",
+    "legend": {
+      "included": "精湛教育平台現成提供",
+      "partial": "平台部分提供，其餘可客製",
+      "custom": "依需求客製開發"
+    }
   }
 }

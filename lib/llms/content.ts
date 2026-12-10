@@ -75,9 +75,11 @@ ${platformModules.map((m) => `- ${m.no} ${m.title["zh-TW"]}${m.base ? "（基本
 
 ${services.map((s) => `- [${s.title["zh-TW"]} / ${s.title.en}](${url(s.href)}): ${s.summary["zh-TW"]}`).join("\n")}
 
-## Education solutions (custom development directions, not ready-made products)
+## Education solutions
 
-${educationSolutions.map((s) => `- [${s.content["zh-TW"].title}](${url(`/solutions#${s.slug}`)}): ${s.content["zh-TW"].description} / ${s.content.en.title}`).join("\n")}
+【精湛教育平台現成提供】= available today as modules of the ready-made, purchasable 精湛教育平台 (${url("/products/education-platform")}). 【部分提供】= partly covered by the platform; the rest can be custom-built. 【客製開發方向】= custom development direction, not a ready-made product.
+
+${educationSolutions.map((s) => `- [${s.content["zh-TW"].title}](${url(`/solutions#${s.slug}`)})${s.platform === "included" ? "【精湛教育平台現成提供：" + s.platformModules!["zh-TW"].join("、") + "】" : s.platform === "partial" ? "【精湛教育平台部分提供：" + s.platformModules!["zh-TW"].join("、") + "；其餘可客製】" : "【客製開發方向】"}: ${s.content["zh-TW"].description} / ${s.content.en.title}`).join("\n")}
 
 ## DOGTOR key facts
 

@@ -190,8 +190,8 @@
     },
     "explore": {
       "label": "2026.10.26",
-      "title": "#1 on both Education charts, over 16,000 users",
-      "body": "DOGTOR reached #1 in Education on both the App Store and Google Play, with over 16,000 registered users. We keep working with educators to explore how AI can better support learning and understanding."
+      "title": "#1 on both Education charts",
+      "body": "DOGTOR reached #1 in Education on both the App Store and Google Play. As of December 2026, more than 25,000 students use it. We keep working with educators to explore how AI can better support learning and understanding."
     }
   },
   "Work": {
@@ -574,14 +574,14 @@
     "eyebrow": "EDUCATION SOLUTIONS",
     "title": "More time to teach.",
     "highlight": "Less time on admin.",
-    "description": "Digital tools shaped around tutoring centers, education organizations and teaching teams. From AI parent updates and grading to scheduling and payments, give your team more time for students.",
-    "metaTitle": "AI Tools & Custom Software for Tutoring Centers",
-    "metaDescription": "Custom education software for tutoring centers: AI parent reports, grading, question banks, homework apps, attendance alerts, scheduling, tuition management and enrollment CRM.",
+    "description": "Enrollment, attendance and leave, parent communication and learning reports are ready today in 精湛教育平台, our tutoring school platform. For AI grading, question banks, scheduling or payments, we build around your workflow.",
+    "metaTitle": "Tutoring School Management Platform & Custom Education Software",
+    "metaDescription": "Enrollment CRM, trial bookings, check-in, LINE leave requests, announcements and AI learning reports are available today in SuperB's ready-made 精湛教育平台. AI grading, question banks, homework apps, scheduling and tuition management are custom-built.",
     "primaryCta": "Tell us what you need",
     "secondaryCta": "Explore the possibilities",
     "catalogEyebrow": "BUILT AROUND YOUR EVERYDAY",
     "catalogTitle": "Better tools for the work you do every day.",
-    "catalogBody": "Start with the workflow you most want to improve, then connect more tools over time. These are directions we can scope and develop around your needs.",
+    "catalogBody": "Items marked 精湛教育平台 can be adopted today. Items marked \"partly available\" are partly covered by the platform, with the rest custom-built. Everything else is a direction we can scope and develop around your needs.",
     "all": "All applications",
     "categories": {
       "communication": "Communication",
@@ -589,10 +589,9 @@
       "operations": "Center operations"
     },
     "filterLabel": "Filter education solutions by need",
-    "count": "{count} application ideas",
+    "count": "{count} applications",
     "empty": "No matching applications.",
     "cardCta": "Discuss this idea",
-    "customLabel": "Custom development",
     "processEyebrow": "FROM YOUR WORKFLOW TO YOUR TOOL",
     "processTitle": "Build the right tool around your workflow.",
     "steps": {
@@ -614,7 +613,7 @@
     "faq": {
       "ready": {
         "q": "Are these tools ready to buy?",
-        "a": "This page describes custom development directions. Features are scoped around your teaching context, data and integrations. Visit Products & Partnerships for existing products such as DOGTOR."
+        "a": "Items marked \"Ready in 精湛教育平台\" can be adopted now: 精湛教育平台 is SuperB's LINE enrollment and admin platform for tutoring schools, priced by branch and modules, with migration from your current system. Items marked \"partly\" are partly covered by the platform. Items marked \"Custom development\" are scoped around your teaching context, data and integrations."
       },
       "integrate": {
         "q": "Can you connect LINE, spreadsheets or our existing system?",
@@ -634,6 +633,23 @@
     "previewCta": "Explore education solutions",
     "existingTitle": "Want to see what we have built?",
     "existingBody": "Explore DOGTOR and other products to see how we turn needs into applications.",
-    "existingCta": "Explore products & partnerships"
+    "existingCta": "Explore products & partnerships",
+    "platformCardCta": "See the platform modules",
+    "badges": {
+      "included": "Ready in 精湛教育平台",
+      "partial": "Partly in 精湛教育平台",
+      "custom": "Custom development"
+    },
+    "modulesLabel": "Modules: ",
+    "platformEyebrow": "READY-MADE PRODUCT",
+    "platformTitle": "Enrollment and admin, without building from scratch",
+    "platformBody": "精湛教育平台 is SuperB's LINE enrollment and admin platform for tutoring schools: AI parent service desk, enrollment CRM, check-in, LINE leave requests, make-up lessons, announcements, AI monthly reports and renewal reminders, priced by branch and modules enabled.",
+    "platformCta": "Explore 精湛教育平台",
+    "legendLabel": "Legend",
+    "legend": {
+      "included": "Ready in 精湛教育平台",
+      "partial": "Partly in the platform, rest custom-built",
+      "custom": "Custom development"
+    }
   }
 }

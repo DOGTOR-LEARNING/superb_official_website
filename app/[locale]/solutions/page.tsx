@@ -30,6 +30,7 @@ export default async function SolutionsPage({ params }: PageProps<"/[locale]/sol
   const tn = await getTranslations("Nav");
   const options = [{ value: "all", label: t("all") }, ...solutionCategories.map((category) => ({ value: category, label: t(`categories.${category}`) }))];
   const counts = Object.fromEntries(options.map(({ value }) => [value, t("count", { count: value === "all" ? educationSolutions.length : educationSolutions.filter((s) => s.category === value).length })]));
+  const cardLabels = { cta: t("cardCta"), platformCta: t("platformCardCta"), included: t("badges.included"), partial: t("badges.partial"), custom: t("badges.custom"), modules: t("modulesLabel") };
   const questions = ["ready", "integrate", "scope", "ai"].map((id) => ({ id, q: t(`faq.${id}.q`), a: t(`faq.${id}.a`) }));
 
   return (
@@ -38,7 +39,7 @@ export default async function SolutionsPage({ params }: PageProps<"/[locale]/sol
       <JsonLd data={faqJsonLd(questions)} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service", name: t("metaTitle"), description: t("metaDescription"),
-        url: absoluteUrl(localizedPath(locale, "/solutions")), serviceType: locale === "en" ? "Custom education software development" : "教育與補教軟體客製開發",
+        url: absoluteUrl(localizedPath(locale, "/solutions")), serviceType: locale === "en" ? "Education software for tutoring centers: ready-made platform and custom development" : "補習班管理系統導入與教育軟體客製開發",
         provider: { "@id": absoluteUrl("/#organization") },
         hasOfferCatalog: { "@type": "OfferCatalog", name: t("catalogTitle"), itemListElement: educationSolutions.map((s) => ({ "@type": "Service", name: s.content[locale].title, description: s.content[locale].description, url: absoluteUrl(localizedPath(locale, `/solutions#${s.slug}`)) })) },
       }} />
@@ -70,9 +71,21 @@ export default async function SolutionsPage({ params }: PageProps<"/[locale]/sol
         <SectionEyebrow>{t("catalogEyebrow")}</SectionEyebrow>
         <h2 id="applications-title" className="text-h2 mt-4 max-w-3xl">{t("catalogTitle")}</h2>
         <p className="mt-5 max-w-2xl text-muted">{t("catalogBody")}</p>
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-soft-blue px-3 py-1 text-caption font-medium text-brand"><span aria-hidden className="size-1.5 rounded-full bg-brand" />{t("customLabel")}</p>
+        <div className="mt-8 flex flex-col gap-5 rounded-[var(--radius-card)] border border-brand/20 bg-gradient-to-br from-soft-blue/80 to-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="max-w-2xl">
+            <p className="text-caption font-bold tracking-wide text-brand">{t("platformEyebrow")}</p>
+            <h3 className="text-h3 mt-2">{t("platformTitle")}</h3>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{t("platformBody")}</p>
+          </div>
+          <PrimaryButton href="/products/education-platform" className="shrink-0">{t("platformCta")}</PrimaryButton>
+        </div>
+        <ul aria-label={t("legendLabel")} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-caption text-muted">
+          <li className="flex items-center gap-2"><span aria-hidden className="size-2.5 rounded-full bg-brand" />{t("legend.included")}</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="size-2.5 rounded-full border border-gold/60 bg-soft-gold" />{t("legend.partial")}</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="size-2.5 rounded-full border border-line bg-white" />{t("legend.custom")}</li>
+        </ul>
         <div className="mt-9">
-          <FilterableGrid revealLinkedItem options={options} counts={counts} labels={{ group: t("filterLabel"), empty: t("empty"), emptyAction: t("all") }} gridClassName="md:grid-cols-2 lg:grid-cols-3" items={educationSolutions.map((solution) => ({ id: solution.slug, categories: [solution.category], node: <SolutionCard solution={solution} locale={locale} categoryLabel={t(`categories.${solution.category}`)} cta={t("cardCta")} /> }))} />
+          <FilterableGrid revealLinkedItem options={options} counts={counts} labels={{ group: t("filterLabel"), empty: t("empty"), emptyAction: t("all") }} gridClassName="md:grid-cols-2 lg:grid-cols-3" items={educationSolutions.map((solution) => ({ id: solution.slug, categories: [solution.category], node: <SolutionCard solution={solution} locale={locale} categoryLabel={t(`categories.${solution.category}`)} labels={cardLabels} /> }))} />
         </div>
       </Section>
 

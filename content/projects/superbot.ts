@@ -57,6 +57,17 @@ export const superbot: Project = {
       ],
       credits: [{ name: "Pierre Chen（陳冠宇）", role: "獨立開發者" }, { name: "精湛教育", role: "使用單位" }],
       userFlow: ["設定課程與任務", "透過 LINE 發送提醒", "收集作業與打卡紀錄", "計算時數並匯出資料"],
+      relatedApplications: {
+        title: "想要現成的補習班 LINE 行政工具？",
+        description: "SuperBot 是為單一補習班打造的個人作品，目前不對外販售。如果你也想在 LINE 上處理點名、請假、家長聯絡與招生，可以直接導入 SuperB 已推出的「精湛教育平台」。",
+        items: [
+          { title: "到班點名與 LINE 請假", description: "掃 QR 點名，家長即時收到到班通知；在 LINE 請假，點名自動同步，並依補課制度列出可選時段。" },
+          { title: "作業成績與 AI 月學習報告", description: "老師像試算表一樣登錄作業與成績，家長在 LINE 查看；AI 寫好月報草稿，班導確認後送出。" },
+          { title: "AI 家長客服與招生 CRM", description: "AI 依你核准的班級與學費資料回答問班，從加好友、試聽到報名一頁追蹤。" },
+          { title: "公告、續班與繳費提醒", description: "依班級或分校發送公告，自動提醒續班與繳費，家長一鍵回覆。" },
+        ],
+        link: { label: "認識精湛教育平台", href: "/products/education-platform" },
+      },
     },
     en: {
       title: "SuperBot",
@@ -91,6 +102,17 @@ export const superbot: Project = {
       ],
       credits: [{ name: "Pierre Chen", role: "Independent developer" }, { name: "Superb Education", role: "User organization" }],
       userFlow: ["Set up classes and tasks", "Send reminders through LINE", "Collect homework and check-ins", "Calculate hours and export records"],
+      relatedApplications: {
+        title: "Looking for a ready-made LINE admin tool?",
+        description: "SuperBot is a personal project built for one tutoring school and is not for sale. To handle check-ins, leave requests, parent communication and enrollment on LINE, you can adopt 精湛教育平台, SuperB's tutoring school platform, today.",
+        items: [
+          { title: "Check-in and LINE leave requests", description: "QR check-in with instant arrival alerts; leave requests on LINE sync to attendance, with make-up options based on your policy." },
+          { title: "Grades and AI monthly reports", description: "Teachers enter homework and grades like a spreadsheet and parents view them on LINE; AI drafts monthly reports for teachers to approve." },
+          { title: "AI parent service desk and enrollment CRM", description: "AI answers enquiries from the classes and fees you approve, and every family is tracked from first contact to enrollment." },
+          { title: "Announcements, renewal and payment reminders", description: "Send announcements by class or branch, with automatic renewal and payment reminders parents answer in one tap." },
+        ],
+        link: { label: "Explore 精湛教育平台", href: "/products/education-platform" },
+      },
     },
   },
 };
