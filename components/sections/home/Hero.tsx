@@ -18,7 +18,7 @@ export async function Hero() {
       <div aria-hidden className="drift-slow pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full bg-[radial-gradient(circle,rgb(243_179_56/0.14),transparent_65%)]" />
       <BrandPattern className="-left-40 bottom-[-180px] size-[520px] opacity-70" />
 
-      <div className="container-site relative grid items-center gap-y-12 py-16 md:grid-cols-[55fr_45fr] md:gap-x-12 md:py-24 lg:min-h-[clamp(480px,calc(100svh-320px),600px)] lg:gap-x-16 lg:py-9">
+      <div className="container-site relative grid items-center gap-y-12 py-16 md:grid-cols-[55fr_45fr] md:gap-x-12 md:py-24 lg:min-h-[clamp(480px,calc(100svh-320px),600px)] lg:gap-x-16 lg:pt-9 lg:pb-16">
         <div>
           <div className="hero-fade">
             <SectionEyebrow>{t("eyebrow")}</SectionEyebrow>

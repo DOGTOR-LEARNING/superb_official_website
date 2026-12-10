@@ -125,7 +125,7 @@ const highlightCopy = {
 export function TrustBar({ locale }: { locale: Locale }) {
   const c = highlightCopy[locale];
   return (
-    <section aria-label={c.label} className="relative z-10 -mt-6 pb-4 md:-mt-10">
+    <section aria-label={c.label} className="relative z-10 -mt-6 pb-4 md:-mt-10 lg:-mt-6">
       <Container>
         <RevealGroup className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-5">
           {/* 雙榜第一 */}
