@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AlertCircle, Loader2, RotateCcw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -25,6 +25,17 @@ type Values = {
 const initialValues: Values = { name: "", email: "", organization: "", inquiryType: "", message: "", consent: false };
 const fieldOrder: ContactField[] = ["name", "email", "organization", "inquiryType", "message", "consent"];
 
+const noopSubscribe = () => () => {};
+
+/** 網址上的 ?solution=；伺服器端與 hydration 時為 null，避免畫面不一致。 */
+function useSolutionParam() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get("solution"),
+    () => null,
+  );
+}
+
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success" } | { kind: "error"; reason: "server" | "rate_limited" | "network" };
 
 /**
@@ -48,10 +59,12 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const failureRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => {
-    startedAt.current = Date.now();
-    const slug = new URLSearchParams(window.location.search).get("solution");
-    const solution = educationSolutions.find((item) => item.slug === slug);
+  // 從方案頁帶 ?solution= 過來時預填類型與訊息（在 render 期間依參數變化調整 state，不在 effect 裡 setState）
+  const solutionSlug = useSolutionParam();
+  const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
+  if (solutionSlug !== prefilledFor) {
+    setPrefilledFor(solutionSlug);
+    const solution = educationSolutions.find((item) => item.slug === solutionSlug);
     if (solution) {
       const title = solution.content[locale === "en" ? "en" : "zh-TW"].title;
       setValues((current) => ({
@@ -60,7 +73,11 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         message: current.message || (locale === "en" ? `I'd like to discuss ${title}.\n\nOur current workflow and needs:\n` : `我想了解「${title}」的客製開發。\n\n目前的作業方式與需求：\n`),
       }));
     }
-  }, [locale]);
+  }
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (summaryFocusTick) summaryRef.current?.focus();

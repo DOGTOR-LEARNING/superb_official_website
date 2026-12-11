@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { CategoryFilter, type FilterOption } from "./CategoryFilter";
@@ -28,28 +29,29 @@ export function FilterableGrid({
   revealLinkedItem?: boolean;
 }) {
   const [active, setActive] = useState("all");
-  const [linkedId, setLinkedId] = useState("");
   const gridId = useId();
   const visible = active === "all" ? items : items.filter((item) => item.categories.includes(active));
 
   useEffect(() => {
     if (!revealLinkedItem) return;
-    const reveal = () => {
+    const linkedId = () => {
       const id = window.location.hash.slice(1);
-      if (!items.some((item) => item.id === id)) return;
-      setActive("all");
-      setLinkedId(id);
+      return items.some((item) => item.id === id) ? id : null;
     };
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
+    const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    // 初次載入時篩選必為「全部」，連結的卡片一定看得到，直接捲動即可
+    const initial = linkedId();
+    if (initial) scrollTo(initial);
+    const onHashChange = () => {
+      const id = linkedId();
+      if (!id) return;
+      // 先同步切回「全部」讓卡片出現在 DOM，再捲動過去
+      flushSync(() => setActive("all"));
+      scrollTo(id);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, [items, revealLinkedItem]);
-
-  useEffect(() => {
-    if (!linkedId) return;
-    document.getElementById(linkedId)?.scrollIntoView({ block: "start" });
-    setLinkedId("");
-  }, [linkedId]);
 
   return (
     <div>
