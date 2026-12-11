@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
+import { GoogleTag } from "@/components/GoogleTag";
 import "@/styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="zh-TW" className={inter.variable}>
+      <head>
+        <GoogleTag />
+      </head>
       <body className="flex min-h-dvh items-center bg-page">
         <main className="container-site py-20">
           <p className="text-eyebrow text-brand">404 · NOT FOUND</p>

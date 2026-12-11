@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { GoogleTag } from "@/components/GoogleTag";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import "@/styles/globals.css";
@@ -67,6 +68,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} className={`${inter.variable} ${notoTc.variable}`}>
+      <head>
+        <GoogleTag />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
