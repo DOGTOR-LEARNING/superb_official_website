@@ -50,14 +50,10 @@ export function platformResponse(target: string | null): Response {
     html = html.replace(/<title>([^<]*)<\/title>/, `<title>$1｜${safe}</title>`)
   }
   const modal = contactModal(target)
-  // Google 代碼緊接在 <head> 後方；先把補習班名稱推進 dataLayer，
-  // GTM 可用「platform_view」事件與 platform_target 變數分別統計每個 /platform/<名稱> 的造訪。
-  const gtmData = JSON.stringify({
-    event: 'platform_view',
-    platform_target: target || '(none)',
-    platform_path: target ? `/platform/${target}` : '/platform',
-  }).replace(/</g, '\\u003c')
-  html = html.replace('<head>', () => `<head>\n${googleTagHtml(`dataLayer.push(${gtmData});`)}`)
+  // Google 代碼緊接在 <head> 後方；另外送出 platform_view 事件帶上補習班名稱，
+  // 在 GA4 建立事件範圍的自訂維度 platform_target 後即可依名稱統計每個 /platform/<名稱> 的造訪。
+  const gaParams = JSON.stringify({ platform_target: target || '(none)' }).replace(/</g, '\\u003c')
+  html = html.replace('<head>', () => `<head>\n${googleTagHtml(`gtag('event', 'platform_view', ${gaParams});`)}`)
   html = html.replace('</head>', `${modal.css}\n${trackingScript(target)}\n</head>`)
   // 用函式當替換值，避免內容裡的 $ 被當成替換樣式。
   html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, () => `${modal.markup}\n${modal.script}\n</body>`)
